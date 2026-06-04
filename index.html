@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bodendesign Schubert – Professionelle Bodenverlegung, Parkett, Vinyl und Designböden. Sauber geplant, präzise umgesetzt. Kostenlose Beratung anfragen.">
+  <title>Leistungen – Bodendesign Schubert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    /* ── Design Tokens ─────────────────────────────────── */
+    :root {
+      --cream:        #F6F1E9;
+      --cream-dark:   #EDE6D9;
+      --sand:         #C4A882;
+      --sand-light:   #D9C4A8;
+      --graphite:     #1C1917;
+      --graphite-mid: #44403C;
+      --stone:        #78716C;
+      --copper:       #9C6B3C;
+      --copper-light: #B8865A;
+      --warm-white:   #FDFAF5;
+      --forest:       #2D3B2E;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    /* ── Reset ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--warm-white);
+      color: var(--graphite);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ── Scroll Animation Setup ────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* ── Navigation ────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: transparent;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(253, 250, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--warm-white);
+      transition: color 0.4s ease;
+      line-height: 1.1;
+      text-decoration: none;
+    }
+    .nav-logo-img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.18));
+      transition: filter 0.4s ease;
+    }
+    nav.scrolled .nav-logo-img { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.08)); }
+    .nav-logo span {
+      display: block;
+      font-size: 0.7rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    nav.scrolled .nav-logo { color: var(--graphite); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      transition: color 0.3s ease;
+    }
+    nav.scrolled .nav-links a { color: var(--stone); }
+    .nav-links a:hover { color: var(--copper); }
+    nav.scrolled .nav-links a:hover { color: var(--copper); }
+    .nav-cta {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.5);
+      color: var(--warm-white);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .nav-cta:hover {
+      background: var(--warm-white);
+      color: var(--graphite);
+      border-color: var(--warm-white);
+    }
+    nav.scrolled .nav-cta {
+      border-color: var(--copper);
+      color: var(--copper);
+    }
+    nav.scrolled .nav-cta:hover {
+      background: var(--copper);
+      color: var(--warm-white);
+    }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--warm-white);
+      transition: background 0.4s ease;
+    }
+    nav.scrolled .nav-hamburger span { background: var(--graphite); }
+
+    /* ── Hero ──────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, rgba(28,25,23,0.15) 0%, rgba(28,25,23,0.72) 100%),
+        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&q=80') center/cover no-repeat;
+      transform: scale(1.04);
+      transition: transform 12s var(--ease-out);
+    }
+    .hero-bg.loaded { transform: scale(1); }
+
+    /* subtle grain overlay */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 7rem 2.5rem 5rem;
+      max-width: 72rem;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sand-light);
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease-out) 0.3s forwards;
+    }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--warm-white);
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease-out) 0.5s forwards;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--sand-light);
+    }
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      max-width: 38rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease-out) 0.7s forwards;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease-out) 0.85s forwards;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 2rem;
+      background: var(--copper);
+      color: var(--warm-white);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 24px rgba(156, 107, 60, 0.35);
+    }
+    .btn-primary:hover {
+      background: var(--copper-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(156, 107, 60, 0.45);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 2rem;
+      background: transparent;
+      color: var(--warm-white);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.7);
+      transform: translateY(-2px);
+    }
+    .btn-arrow {
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+    .btn-primary:hover .btn-arrow,
+    .btn-secondary:hover .btn-arrow { transform: translateX(4px); }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease-out) 1s forwards;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+    }
+    .trust-dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--sand);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      right: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.4s forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      writing-mode: vertical-rl;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.5; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(0.7); transform-origin: top; }
+    }
+
+    /* ── Section Base ──────────────────────────────────── */
+    section { width: 100%; }
+    .container {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+    }
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 1rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--copper);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.5vw, 3.75rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--graphite);
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--copper);
+    }
+
+    /* ── Leistungen Section ────────────────────────────── */
+    .leistungen {
+      padding: 7rem 0;
+      background: var(--cream);
+    }
+    .leistungen-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: end;
+      margin-bottom: 4rem;
+    }
+    .leistungen-intro {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--stone);
+      line-height: 1.8;
+      max-width: 34rem;
+    }
+    .leistungen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5px;
+    }
+    .leistung-card { min-width: 0; }
+    .leistung-card {
+      position: relative;
+      background: var(--warm-white);
+      padding: 2.5rem 2rem;
+      overflow: hidden;
+      transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+      cursor: pointer;
+    }
+    .leistung-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--copper);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease-out);
+    }
+    .leistung-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.08); }
+    .leistung-card:hover::before { transform: scaleX(1); }
+
+    .leistung-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--cream-dark);
+      line-height: 1;
+      margin-bottom: 1rem;
+      transition: color 0.3s ease;
+    }
+    .leistung-card:hover .leistung-num { color: var(--sand-light); }
+
+    .leistung-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 1.25rem;
+      color: var(--copper);
+    }
+    .leistung-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--graphite);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    .leistung-text {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: var(--stone);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+    .leistung-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--copper);
+      transition: gap 0.3s ease;
+    }
+    .leistung-card:hover .leistung-link { gap: 0.75rem; }
+
+    /* ── Vertrauen Section ─────────────────────────────── */
+    .vertrauen {
+      padding: 7rem 0;
+      background: var(--graphite);
+      position: relative;
+      overflow: hidden;
+    }
+    .vertrauen::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 480px; height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(156,107,60,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .vertrauen-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .vertrauen-text .section-eyebrow { color: var(--sand); }
+    .vertrauen-text .section-eyebrow::before { background: var(--sand); }
+    .vertrauen-text .section-title { color: var(--warm-white); }
+    .vertrauen-intro {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      margin-top: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .vorteile {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .vorteil {
+      position: relative;
+      padding-top: 1.5rem;
+    }
+    .vorteil::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 32px; height: 1px;
+      background: var(--copper);
+    }
+    .vorteil-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .vorteil-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--warm-white);
+      margin-bottom: 0.5rem;
+    }
+    .vorteil-text {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    .vertrauen-visual {
+      position: relative;
+    }
+    .vertrauen-img-wrap {
+      position: relative;
+    }
+    .vertrauen-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 2px;
+      filter: grayscale(20%) contrast(1.05);
+    }
+    .vertrauen-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -1.5rem;
+      background: var(--copper);
+      color: var(--warm-white);
+      padding: 1.75rem;
+      border-radius: 2px;
+      text-align: center;
+    }
+    .vertrauen-badge-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 300;
+      line-height: 1;
+      display: block;
+    }
+    .vertrauen-badge-text {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    /* ── Prozess Section ───────────────────────────────── */
+    .prozess {
+      padding: 7rem 0;
+      background: var(--warm-white);
+    }
+    .prozess-header {
+      text-align: center;
+      max-width: 44rem;
+      margin: 0 auto 5rem;
+    }
+    .prozess-header .section-eyebrow { justify-content: center; }
+    .prozess-header .section-eyebrow::before { display: none; }
+    .prozess-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .prozess-steps::before {
+      content: '';
+      position: absolute;
+      top: 2.5rem;
+      left: calc(12.5% + 2rem);
+      right: calc(12.5% + 2rem);
+      height: 1px;
+      background: var(--cream-dark);
+      z-index: 0;
+    }
+    .prozess-step {
+      position: relative;
+      padding: 0 1.5rem;
+      text-align: center;
+      z-index: 1;
+    }
+    .step-num {
+      width: 5rem;
+      height: 5rem;
+      border-radius: 50%;
+      background: var(--warm-white);
+      border: 1px solid var(--cream-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.75rem;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--copper);
+      transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .prozess-step:hover .step-num {
+      background: var(--copper);
+      border-color: var(--copper);
+      color: var(--warm-white);
+      box-shadow: 0 8px 24px rgba(156, 107, 60, 0.3);
+    }
+    .step-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 0.5rem;
+    }
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--graphite);
+      margin-bottom: 0.75rem;
+    }
+    .step-text {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--stone);
+      line-height: 1.7;
+    }
+
+    /* ── Galerie Section ───────────────────────────────── */
+    .galerie {
+      padding: 7rem 0;
+      background: var(--cream);
+    }
+    .galerie-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+    }
+    .galerie-tabs {
+      display: flex;
+      gap: 0.25rem;
+    }
+    .galerie-tab {
+      padding: 0.5rem 1.1rem;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--stone);
+      border-radius: 2px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .galerie-tab.active,
+    .galerie-tab:hover { background: var(--graphite); color: var(--warm-white); }
+
+    .galerie-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      /* items auto-flow; first item spans 2 columns for visual variety */
+    }
+    .gal-item {
+      overflow: hidden;
+      border-radius: 2px;
+      position: relative;
+      cursor: pointer;
+    }
+    .gal-item--wide,
+    .gal-item:first-child { grid-column: span 2; }
+
+    .gal-img {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out), filter 0.4s ease;
+      filter: brightness(0.95);
+    }
+    .gal-item--wide .gal-img,
+    .gal-item:first-child .gal-img { min-height: 320px; }
+
+    .gal-item:hover .gal-img {
+      transform: scale(1.04);
+      filter: brightness(1.02);
+    }
+    .gal-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,25,23,0.65) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.25rem;
+    }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+    .gal-label {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--warm-white);
+    }
+
+    /* ── CTA Section ───────────────────────────────────── */
+    .cta-section {
+      padding: 8rem 0;
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(156,107,60,0.18) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .cta-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sand-light);
+      margin-bottom: 1.25rem;
+    }
+    .cta-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      color: var(--warm-white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .cta-headline em { font-style: italic; color: var(--sand-light); }
+    .cta-text {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      max-width: 34rem;
+      margin: 0 auto 3rem;
+      line-height: 1.8;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.1rem 2.5rem;
+      background: var(--copper);
+      color: var(--warm-white);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 32px rgba(156, 107, 60, 0.4);
+    }
+    .cta-btn:hover {
+      background: var(--copper-light);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(156, 107, 60, 0.5);
+    }
+
+    /* ── Kontakt Section ───────────────────────────────── */
+    .kontakt {
+      padding: 7rem 0;
+      background: var(--warm-white);
+    }
+    .kontakt-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .kontakt-info .section-title { margin-bottom: 1.5rem; }
+    .kontakt-intro {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--stone);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+    .kontakt-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .kontakt-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .kontakt-detail-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 2px;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--copper);
+    }
+    .kontakt-detail-content strong {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 0.2rem;
+    }
+    .kontakt-detail-content a,
+    .kontakt-detail-content p {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--graphite);
+      transition: color 0.25s ease;
+    }
+    .kontakt-detail-content a:hover { color: var(--copper); }
+
+    /* Kontakt Form */
+    .kontakt-form {
+      background: var(--cream);
+      padding: 3rem;
+      border-radius: 2px;
+    }
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--graphite);
+      margin-bottom: 2rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: var(--warm-white);
+      border: 1px solid var(--cream-dark);
+      border-radius: 2px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--graphite);
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      -webkit-appearance: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--stone); opacity: 0.6; }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--copper);
+      box-shadow: 0 0 0 3px rgba(156, 107, 60, 0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--graphite);
+      color: var(--warm-white);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+    .form-submit:hover {
+      background: var(--copper);
+      transform: translateY(-1px);
+    }
+
+    /* ── Footer ────────────────────────────────────────── */
+    footer {
+      background: var(--graphite);
+      padding: 3rem 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--warm-white);
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.08em;
+      transition: color 0.25s ease;
+    }
+    .footer-links a:hover { color: var(--sand); }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Sticky Mobile CTA ─────────────────────────────── */
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 90;
+      padding: 0.75rem 1.25rem;
+      background: var(--copper);
+      color: var(--warm-white);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      width: 100%;
+      transition: background 0.3s ease;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.15);
+    }
+    .sticky-cta:hover { background: var(--copper-light); }
+
+    /* ── Divider ───────────────────────────────────────── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 0 auto 2rem;
+      width: fit-content;
+    }
+    .ornament-line { width: 40px; height: 1px; background: var(--cream-dark); }
+    .ornament-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--sand); }
+
+    /* ── Responsive ────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .leistungen-header { grid-template-columns: 1fr; }
+      .leistungen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .leistungen-grid article:last-child { grid-column: span 2; }
+      .vertrauen-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .vertrauen-visual { order: -1; }
+      .vertrauen-img { aspect-ratio: 16/9; }
+      .vertrauen-badge { bottom: -1rem; left: 1rem; }
+      .prozess-steps { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+      .prozess-steps::before { display: none; }
+      .galerie-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .gal-item--wide, .gal-item:first-child { grid-column: span 2; }
+      .kontakt-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-logo { color: var(--warm-white); }
+      nav.scrolled .nav-logo { color: var(--graphite); }
+      .hero-content { padding: 6rem 1.25rem 4rem; }
+      .container { padding: 0 1.25rem; }
+      .leistungen-grid { grid-template-columns: 1fr; }
+      .leistungen { padding: 5rem 0; }
+      .leistungen-grid { grid-template-columns: 1fr; }
+      .leistungen-grid article:last-child { grid-column: span 1; }
+      .vorteile { grid-template-columns: 1fr; }
+      .prozess { padding: 5rem 0; }
+      .prozess-steps { grid-template-columns: 1fr; gap: 2.5rem; }
+      .galerie { padding: 5rem 0; }
+      .galerie-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .galerie-grid { grid-template-columns: 1fr; }
+      .gal-item--wide, .gal-item:first-child { grid-column: span 1; }
+      .gal-item--wide .gal-img, .gal-item:first-child .gal-img { min-height: 260px; }
+      .gal-img { min-height: 200px; }
+      .kontakt { padding: 5rem 0; }
+      .kontakt-form { padding: 2rem 1.25rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .sticky-cta { display: block; }
+      body { padding-bottom: 3.5rem; }
+      .cta-section { padding: 6rem 0; }
+      .vertrauen { padding: 5rem 0; }
+    }
+    @media (max-width: 480px) {
+      .hero-trust { flex-direction: column; gap: 0.5rem; }
+      .trust-dot { display: none; }
+      .galerie-tabs { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────── -->
+  <nav id="nav" role="navigation" aria-label="Hauptnavigation">
+    <a href="#" class="nav-logo" aria-label="Bodendesign Schubert – Startseite">
+      <img src="logo.png" alt="Bodendesign Schubert Logo" class="nav-logo-img">
+      <span style="display:flex;flex-direction:column;">Bodendesign Schubert<span>Fachbetrieb für Bodenverlegung</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#prozess">Ablauf</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a href="#kontakt" class="nav-cta" aria-label="Kostenloses Beratungsgespräch anfragen">
+      Beratung anfragen
+    </a>
+    <button class="nav-hamburger" aria-label="Menü öffnen" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────────────── -->
+  <section class="hero" aria-label="Startbereich">
+    <div class="hero-bg" id="heroBg" role="img" aria-label="Hochwertiger Holzboden in modernem Wohnraum"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Bodendesign Schubert · Fachbetrieb</p>
+      <h1 class="hero-headline">
+        Böden, die<br><em>Räume verwandeln</em>
+      </h1>
+      <p class="hero-sub">
+        Professionelle Bodenverlegung, Parkett, Vinyl und Designböden –
+        sauber geplant, präzise umgesetzt.
+      </p>
+      <div class="hero-ctas">
+        <a href="#kontakt" class="btn-primary">
+          Kostenlose Beratung anfragen
+          <span class="btn-arrow">→</span>
+        </a>
+        <a href="#leistungen" class="btn-secondary">
+          Leistungen ansehen
+          <span class="btn-arrow">↓</span>
+        </a>
+      </div>
+      <div class="hero-trust" role="list" aria-label="Vertrauenssignale">
+        <div class="trust-item" role="listitem">Fachbetrieb</div>
+        <div class="trust-dot" aria-hidden="true"></div>
+        <div class="trust-item" role="listitem">Persönliche Beratung</div>
+        <div class="trust-dot" aria-hidden="true"></div>
+        <div class="trust-item" role="listitem">Saubere Ausführung</div>
+        <div class="trust-dot" aria-hidden="true"></div>
+        <div class="trust-item" role="listitem">Regionale Nähe</div>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>Scrollen</span>
+    </div>
+  </section>
+
+  <!-- ── Leistungen ─────────────────────────────────── -->
+  <section class="leistungen" id="leistungen" aria-labelledby="leistungen-title">
+    <div class="container">
+      <div class="leistungen-header">
+        <div class="reveal">
+          <p class="section-eyebrow">Unsere Leistungen</p>
+          <h2 class="section-title" id="leistungen-title">
+            Handwerk mit<br><em>Sorgfalt & Präzision</em>
+          </h2>
+        </div>
+        <p class="leistungen-intro reveal reveal-delay-2">
+          Von der Erstberatung bis zur finalen Verlegung – wir begleiten Sie durch
+          jeden Schritt. Jeder Boden wird individuell geplant und mit höchster
+          Sorgfalt ausgeführt.
+        </p>
+      </div>
+
+      <div class="leistungen-grid" role="list"></div>
+    </div>
+  </section>
+
+  <!-- ── Vertrauen ───────────────────────────────────── -->
+  <section class="vertrauen" id="ueber-uns" aria-labelledby="vertrauen-title">
+    <div class="container">
+      <div class="vertrauen-grid">
+        <div class="vertrauen-text">
+          <p class="section-eyebrow reveal">Warum Bodendesign Schubert</p>
+          <h2 class="section-title reveal reveal-delay-1" id="vertrauen-title">
+            Qualität, die man<br><em>spürt und sieht</em>
+          </h2>
+          <p class="vertrauen-intro reveal reveal-delay-2">
+            Seit Jahren verlegen wir Böden für anspruchsvolle Kunden – mit persönlichem
+            Einsatz, handwerklichem Stolz und einem klaren Versprechen:
+            Wir sind erst fertig, wenn Sie zufrieden sind.
+          </p>
+          <div class="vorteile">
+            <div class="vorteil reveal reveal-delay-1">
+              <div class="vorteil-icon" aria-hidden="true">🤝</div>
+              <h3 class="vorteil-title">Persönliche Beratung</h3>
+              <p class="vorteil-text">Wir hören zu. Ihre Vorstellungen, Ihr Budget, Ihr Zeitplan – alles fließt in die Planung ein.</p>
+            </div>
+            <div class="vorteil reveal reveal-delay-2">
+              <div class="vorteil-icon" aria-hidden="true">✦</div>
+              <h3 class="vorteil-title">Hochwertige Materialien</h3>
+              <p class="vorteil-text">Nur geprüfte Qualitätsware renommierter Hersteller – für Böden, die Jahrzehnte halten.</p>
+            </div>
+            <div class="vorteil reveal reveal-delay-3">
+              <div class="vorteil-icon" aria-hidden="true">⟐</div>
+              <h3 class="vorteil-title">Präzise Handwerksarbeit</h3>
+              <p class="vorteil-text">Millimetergenaue Ausführung, saubere Übergänge, perfekte Kanten – handwerklicher Anspruch auf höchstem Niveau.</p>
+            </div>
+            <div class="vorteil reveal reveal-delay-4">
+              <div class="vorteil-icon" aria-hidden="true">◷</div>
+              <h3 class="vorteil-title">Termintreue & saubere Baustelle</h3>
+              <p class="vorteil-text">Wir halten Termine ein, arbeiten sauber und hinterlassen keine Unordnung. Verlässlichkeit ist kein Extra.</p>
+            </div>
+          </div>
+        </div>
+        <div class="vertrauen-visual reveal reveal-delay-2">
+          <div class="vertrauen-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1616048056617-93b94a339009?w=800&q=80"
+              alt="Handwerker bei der professionellen Bodenverlegung"
+              class="vertrauen-img"
+              loading="lazy"
+              width="800"
+              height="1000"
+            >
+            <div class="vertrauen-badge" aria-label="15 Jahre Erfahrung">
+              <span class="vertrauen-badge-num">15+</span>
+              <span class="vertrauen-badge-text">Jahre<br>Erfahrung</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Prozess ─────────────────────────────────────── -->
+  <section class="prozess" id="prozess" aria-labelledby="prozess-title">
+    <div class="container">
+      <div class="prozess-header reveal">
+        <p class="section-eyebrow">Unser Ablauf</p>
+        <div class="ornament" aria-hidden="true">
+          <div class="ornament-line"></div>
+          <div class="ornament-dot"></div>
+          <div class="ornament-line"></div>
+        </div>
+        <h2 class="section-title" id="prozess-title">
+          Von der Idee zum<br><em>fertigen Boden</em>
+        </h2>
+      </div>
+      <div class="prozess-steps">
+        <div class="prozess-step reveal reveal-delay-1">
+          <div class="step-num" aria-label="Schritt 1">1</div>
+          <p class="step-label">Schritt 1</p>
+          <h3 class="step-title">Beratung & Aufmaß</h3>
+          <p class="step-text">Wir kommen zu Ihnen, besichtigen die Räume und nehmen ein genaues Aufmaß. So entstehen keine bösen Überraschungen.</p>
+        </div>
+        <div class="prozess-step reveal reveal-delay-2">
+          <div class="step-num" aria-label="Schritt 2">2</div>
+          <p class="step-label">Schritt 2</p>
+          <h3 class="step-title">Materialauswahl</h3>
+          <p class="step-text">Gemeinsam wählen wir das passende Material. Wir zeigen Muster, erklären Unterschiede und helfen Ihnen, die beste Wahl zu treffen.</p>
+        </div>
+        <div class="prozess-step reveal reveal-delay-3">
+          <div class="step-num" aria-label="Schritt 3">3</div>
+          <p class="step-label">Schritt 3</p>
+          <h3 class="step-title">Vorbereitung</h3>
+          <p class="step-text">Der Untergrund wird professionell vorbereitet – damit der neue Boden dauerhaft hält und perfekt liegt.</p>
+        </div>
+        <div class="prozess-step reveal reveal-delay-4">
+          <div class="step-num" aria-label="Schritt 4">4</div>
+          <p class="step-label">Schritt 4</p>
+          <h3 class="step-title">Fachgerechte Verlegung</h3>
+          <p class="step-text">Unser Team legt los – präzise, sauber und termingerecht. Sie erleben den Unterschied sofort beim ersten Betreten.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Galerie ─────────────────────────────────────── -->
+  <section class="galerie" id="galerie" aria-labelledby="galerie-title">
+    <div class="container">
+      <div class="galerie-header">
+        <div class="reveal">
+          <p class="section-eyebrow">Inspiration & Referenzen</p>
+          <h2 class="section-title" id="galerie-title">
+            Unsere <em>Arbeiten</em>
+          </h2>
+        </div>
+        <div class="galerie-tabs reveal reveal-delay-2" role="tablist" aria-label="Galeriefilter">
+          <button class="galerie-tab active" role="tab" aria-selected="true">Alle</button>
+          <button class="galerie-tab" role="tab" aria-selected="false">Wohnraum</button>
+          <button class="galerie-tab" role="tab" aria-selected="false">Büro</button>
+          <button class="galerie-tab" role="tab" aria-selected="false">Treppe</button>
+        </div>
+      </div>
+      <!-- Galerie-Bilder werden dynamisch durch cms.js befüllt -->
+      <div class="galerie-grid" id="galerie-grid"></div>
+    </div>
+  </section>
+
+  <!-- ── CTA Section ────────────────────────────────── -->
+  <section class="cta-section" aria-labelledby="cta-title">
+    <div class="container">
+      <p class="cta-eyebrow reveal">Ihr nächster Schritt</p>
+      <h2 class="cta-headline reveal reveal-delay-1" id="cta-title">
+        Bereit für einen<br><em>neuen Boden?</em>
+      </h2>
+      <p class="cta-text reveal reveal-delay-2">
+        Lassen Sie uns gemeinsam die passende Lösung für Ihre Räume finden.
+        Die Erstberatung ist kostenlos und unverbindlich.
+      </p>
+      <a href="#kontakt" class="cta-btn reveal reveal-delay-3">
+        Jetzt Angebot anfragen
+        <span>→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── Kontakt ────────────────────────────────────── -->
+  <section class="kontakt" id="kontakt" aria-labelledby="kontakt-title">
+    <div class="container">
+      <div class="kontakt-grid">
+        <div class="kontakt-info reveal">
+          <p class="section-eyebrow">Kontakt</p>
+          <h2 class="section-title" id="kontakt-title">
+            Sprechen wir<br><em>miteinander</em>
+          </h2>
+          <p class="kontakt-intro">
+            Wir freuen uns auf Ihre Anfrage. Rufen Sie uns an, schreiben Sie uns
+            oder füllen Sie das Formular aus – wir melden uns schnell.
+          </p>
+          <div class="kontakt-details">
+            <div class="kontakt-detail">
+              <div class="kontakt-detail-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h3l1.5 4-2 1.5c1 2 2.5 3.5 4.5 4.5L11.5 11l4 1.5V15a1 1 0 0 1-1 1C5.5 16 2 10 2 4a1 1 0 0 1 1-1z"/></svg>
+              </div>
+              <div class="kontakt-detail-content">
+                <strong>Telefon</strong>
+                <a href="tel:+4900000000">+49 (0) 000 / 000 000</a>
+              </div>
+            </div>
+            <div class="kontakt-detail">
+              <div class="kontakt-detail-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="14" height="10" rx="1"/><path d="M2 7l7 4 7-4"/></svg>
+              </div>
+              <div class="kontakt-detail-content">
+                <strong>E-Mail</strong>
+                <a href="mailto:info@bodendesign-schubert.de">info@bodendesign-schubert.de</a>
+              </div>
+            </div>
+            <div class="kontakt-detail">
+              <div class="kontakt-detail-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2a6 6 0 0 0-6 6c0 4 6 9 6 9s6-5 6-9a6 6 0 0 0-6-6z"/><circle cx="9" cy="8" r="2"/></svg>
+              </div>
+              <div class="kontakt-detail-content">
+                <strong>Adresse</strong>
+                <p>Musterstraße 1 · 12345 Musterstadt</p>
+              </div>
+            </div>
+            <div class="kontakt-detail">
+              <div class="kontakt-detail-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l3 2"/></svg>
+              </div>
+              <div class="kontakt-detail-content">
+                <strong>Öffnungszeiten</strong>
+                <p>Mo–Fr 8:00 – 17:00 Uhr</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kontakt-form reveal reveal-delay-2">
+          <h3 class="form-title">Kostenlose Beratung anfragen</h3>
+          <form action="#" method="POST" data-formspree novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name *</label>
+                <input type="text" id="name" name="name" placeholder="Max Mustermann" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="tel">Telefon</label>
+                <input type="tel" id="tel" name="tel" placeholder="+49 (0) 000 000" autocomplete="tel">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">E-Mail *</label>
+              <input type="email" id="email" name="email" placeholder="max@beispiel.de" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="leistung">Gewünschte Leistung</label>
+              <select id="leistung" name="leistung">
+                <option value="" disabled selected>Bitte wählen …</option>
+                <option>Parkett verlegen & renovieren</option>
+                <option>Vinyl- & Designböden</option>
+                <option>Laminat</option>
+                <option>Teppichboden</option>
+                <option>Untergrundvorbereitung</option>
+                <option>Treppen & Speziallösungen</option>
+                <option>Pflege & Sanierung</option>
+                <option>Sonstiges / Beratung</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="nachricht">Ihre Nachricht</label>
+              <textarea id="nachricht" name="nachricht" placeholder="Beschreiben Sie kurz Ihr Vorhaben – Raumgröße, gewünschtes Material, Zeitraum …"></textarea>
+            </div>
+            <button type="submit" class="form-submit">
+              Anfrage absenden
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <p class="footer-logo">Bodendesign Schubert</p>
+        <ul class="footer-links">
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+        <p class="footer-copy">© 2024 Bodendesign Schubert. Alle Rechte vorbehalten.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Sticky Mobile CTA ───────────────────────────── -->
+  <a href="#kontakt" class="sticky-cta" aria-label="Zur Kontaktanfrage">
+    Beratung anfragen →
+  </a>
+
+  <!-- ── Scripts ────────────────────────────────────── -->
+  <script src="cms.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      CMS.apply();
+      // re-observe all reveal elements after dynamic rendering
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          if (window._cmsObserver) {
+            document.querySelectorAll('.reveal:not(.visible)').forEach(el => window._cmsObserver.observe(el));
+          }
+        });
+      });
+    });
+  </script>
+  <script>
+    // Nav scroll state
+    const nav = document.getElementById('nav');
+    const heroBg = document.getElementById('heroBg');
+
+    // Trigger hero bg animation
+    setTimeout(() => heroBg.classList.add('loaded'), 100);
+
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Scroll reveal
+    window._cmsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          window._cmsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => window._cmsObserver.observe(el));
+
+    // Gallery tabs (cosmetic – no filter logic in static demo)
+    document.querySelectorAll('.galerie-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.galerie-tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+      });
+    });
+
+    // Smooth anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        const el = id ? document.getElementById(id) : null;
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Form submit – Formspree integration
+    const form = document.querySelector('form[data-formspree]');
+    if (form) {
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const btn = form.querySelector('.form-submit');
+        const originalHTML = btn.innerHTML;
+
+        // No Formspree ID configured → show friendly hint
+        if (!form.action || form.action.endsWith('#') || form.action === window.location.href) {
+          btn.textContent = '⚠ Bitte Formspree-ID im Admin eintragen.';
+          btn.style.background = '#9C6B3C';
+          setTimeout(() => { btn.innerHTML = originalHTML; btn.disabled = false; }, 4000);
+          return;
+        }
+
+        btn.textContent = 'Wird gesendet …';
+        btn.disabled = true;
+
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+          });
+          if (res.ok) {
+            btn.textContent = '✓ Vielen Dank! Wir melden uns bald.';
+            btn.style.background = '#2D3B2E';
+            form.reset();
+          } else {
+            throw new Error('server');
+          }
+        } catch {
+          btn.textContent = '✗ Fehler beim Senden. Bitte anrufen.';
+          btn.style.background = '#9B2335';
+          btn.disabled = false;
+          setTimeout(() => { btn.innerHTML = originalHTML; btn.style.background = ''; }, 5000);
+        }
+      });
+    }
+
+    // Leistung card "07" responsive: remove colspan on mobile
+    function fixLastCard() {
+      const lastCard = document.querySelector('.leistungen-grid article:last-child');
+      if (!lastCard) return;
+      if (window.innerWidth <= 768) {
+        lastCard.style.gridColumn = '';
+        lastCard.querySelector('div[style*="grid-template-columns"]').style.gridTemplateColumns = '1fr';
+        lastCard.querySelector('div[style*="grid-template-columns"]').style.gap = '1.25rem';
+      }
+    }
+    fixLastCard();
+    window.addEventListener('resize', fixLastCard, { passive: true });
+  </script>
+</body>
+</html>

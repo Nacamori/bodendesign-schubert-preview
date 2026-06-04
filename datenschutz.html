@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Datenschutz – Bodendesign Schubert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:       #F6F1E9;
+      --graphite:    #1C1917;
+      --graphite-mid:#44403C;
+      --stone:       #78716C;
+      --copper:      #9C6B3C;
+      --warm-white:  #FDFAF5;
+      --font-display:'Cormorant Garamond', Georgia, serif;
+      --font-body:   'DM Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--warm-white);
+      color: var(--graphite);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--copper); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: rgba(253,250,245,0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--graphite);
+      text-decoration: none;
+      line-height: 1.1;
+    }
+    .nav-logo span {
+      display: block;
+      font-size: 0.65rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .nav-back:hover { color: var(--copper); text-decoration: none; }
+
+    .page-header {
+      background: var(--cream);
+      padding: 4rem 2.5rem 3rem;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 0.75rem;
+    }
+    .page-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--copper);
+    }
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      color: var(--graphite);
+      line-height: 1.1;
+    }
+    .page-subtitle {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--stone);
+      margin-top: 0.75rem;
+    }
+
+    .content {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 4rem 2.5rem 6rem;
+    }
+    .content h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--graphite);
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .content h3 {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--graphite);
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .content p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--graphite-mid);
+      margin-bottom: 0.75rem;
+      line-height: 1.8;
+    }
+    .content p strong { font-weight: 500; color: var(--graphite); }
+    .content ul {
+      margin: 0.5rem 0 0.75rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--graphite-mid);
+      line-height: 1.8;
+    }
+    .content ul li { margin-bottom: 0.3rem; }
+    .info-box {
+      background: var(--cream);
+      border-left: 2px solid var(--copper);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      border-radius: 0 2px 2px 0;
+    }
+    .info-box p { margin-bottom: 0.25rem; }
+    .info-box p:last-child { margin-bottom: 0; }
+    .toc {
+      background: var(--cream);
+      border-radius: 2px;
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .toc p {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 0.75rem;
+    }
+    .toc ol {
+      margin-left: 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--graphite-mid);
+      line-height: 1.9;
+    }
+    .toc ol li a {
+      color: var(--copper);
+    }
+
+    footer {
+      background: var(--graphite);
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--warm-white);
+    }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+    .footer-links a {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.08em;
+      transition: color 0.25s ease;
+    }
+    .footer-links a:hover { color: #C4A882; text-decoration: none; }
+    .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .page-header { padding: 3rem 1.25rem 2rem; }
+      .content { padding: 2.5rem 1.25rem 4rem; }
+      footer { flex-direction: column; text-align: center; padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      Bodendesign Schubert
+      <span>Fachbetrieb für Bodenverlegung</span>
+    </a>
+    <a href="index.html" class="nav-back">← Zurück zur Startseite</a>
+  </nav>
+
+  <div class="page-header">
+    <div style="max-width:48rem;margin:0 auto;">
+      <p class="page-eyebrow">Rechtliches</p>
+      <h1 class="page-title">Datenschutzerklärung</h1>
+      <p class="page-subtitle">Stand: Juni 2024</p>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="toc">
+      <p>Inhaltsverzeichnis</p>
+      <ol>
+        <li><a href="#verantwortlicher">Verantwortlicher</a></li>
+        <li><a href="#erhebung">Erhebung und Speicherung personenbezogener Daten</a></li>
+        <li><a href="#kontaktformular">Kontaktformular</a></li>
+        <li><a href="#cookies">Cookies</a></li>
+        <li><a href="#rechte">Ihre Rechte</a></li>
+        <li><a href="#sicherheit">Datensicherheit</a></li>
+        <li><a href="#aenderungen">Änderungen</a></li>
+      </ol>
+    </div>
+
+    <h2 id="verantwortlicher">1. Verantwortlicher</h2>
+    <p>Verantwortlicher im Sinne der Datenschutzgesetze, insbesondere der EU-Datenschutzgrundverordnung (DSGVO), ist:</p>
+    <div class="info-box">
+      <p><strong>Bodendesign Schubert</strong></p>
+      <p>Musterstraße 1 · 12345 Musterstadt</p>
+      <p>Telefon: +49 (0) 000 / 000 000</p>
+      <p>E-Mail: <a href="mailto:info@bodendesign-schubert.de">info@bodendesign-schubert.de</a></p>
+    </div>
+
+    <h2 id="erhebung">2. Erhebung und Speicherung personenbezogener Daten</h2>
+    <h3>Beim Besuch unserer Website</h3>
+    <p>Beim Aufrufen unserer Website werden durch den auf Ihrem Endgerät zum Einsatz kommenden Browser automatisch Informationen an den Server unserer Website gesendet. Diese Informationen werden temporär in einem sogenannten Logfile gespeichert. Folgende Informationen werden dabei ohne Ihr Zutun erfasst und bis zur automatisierten Löschung gespeichert:</p>
+    <ul>
+      <li>IP-Adresse des anfragenden Rechners</li>
+      <li>Datum und Uhrzeit des Zugriffs</li>
+      <li>Name und URL der abgerufenen Datei</li>
+      <li>Website, von der aus der Zugriff erfolgt (Referrer-URL)</li>
+      <li>verwendeter Browser und ggf. das Betriebssystem Ihres Rechners sowie der Name Ihres Access-Providers</li>
+    </ul>
+    <p>Die genannten Daten werden durch uns zu folgenden Zwecken verarbeitet:</p>
+    <ul>
+      <li>Gewährleistung eines reibungslosen Verbindungsaufbaus der Website</li>
+      <li>Gewährleistung einer komfortablen Nutzung unserer Website</li>
+      <li>Auswertung der Systemsicherheit und -stabilität</li>
+    </ul>
+    <p>Die Rechtsgrundlage für die Datenverarbeitung ist Art. 6 Abs. 1 S. 1 lit. f DSGVO. Unser berechtigtes Interesse folgt aus den oben aufgelisteten Zwecken zur Datenerhebung.</p>
+
+    <h2 id="kontaktformular">3. Kontaktformular</h2>
+    <p>Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p>
+    <p>Die Verarbeitung der in das Kontaktformular eingegebenen Daten erfolgt somit ausschließlich auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können diese Einwilligung jederzeit widerrufen. Dazu reicht eine formlose Mitteilung per E-Mail an uns. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Datenverarbeitungsvorgänge bleibt vom Widerruf unberührt.</p>
+    <p>Die von Ihnen im Kontaktformular eingegebenen Daten verbleiben bei uns, bis Sie uns zur Löschung auffordern, Ihre Einwilligung zur Speicherung widerrufen oder der Zweck für die Datenspeicherung entfällt (z.B. nach abgeschlossener Bearbeitung Ihrer Anfrage). Zwingende gesetzliche Bestimmungen – insbesondere Aufbewahrungsfristen – bleiben unberührt.</p>
+
+    <h2 id="cookies">4. Cookies</h2>
+    <p>Unsere Website verwendet keine Tracking- oder Analyse-Cookies. Es werden lediglich technisch notwendige Session-Cookies verwendet, um die grundlegende Funktionalität der Website zu gewährleisten.</p>
+    <p>Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden und Cookies nur im Einzelfall erlauben, die Annahme von Cookies für bestimmte Fälle oder generell ausschließen sowie das automatische Löschen der Cookies beim Schließen des Browser aktivieren. Bei der Deaktivierung von Cookies kann die Funktionalität dieser Website eingeschränkt sein.</p>
+
+    <h2 id="rechte">5. Ihre Rechte als betroffene Person</h2>
+    <p>Hinsichtlich der Sie betreffenden personenbezogenen Daten stehen Ihnen folgende Rechte gegenüber dem Verantwortlichen zu:</p>
+    <ul>
+      <li><strong>Auskunftsrecht</strong> (Art. 15 DSGVO)</li>
+      <li><strong>Recht auf Berichtigung</strong> (Art. 16 DSGVO)</li>
+      <li><strong>Recht auf Löschung</strong> (Art. 17 DSGVO)</li>
+      <li><strong>Recht auf Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO)</li>
+      <li><strong>Widerspruchsrecht</strong> (Art. 21 DSGVO)</li>
+      <li><strong>Recht auf Datenübertragbarkeit</strong> (Art. 20 DSGVO)</li>
+    </ul>
+    <p>Sofern Sie eine Einwilligung zur Verarbeitung von Daten erteilt haben, können Sie diese jederzeit widerrufen. Durch den Widerruf der Einwilligung wird die Rechtmäßigkeit der aufgrund der Einwilligung bis zum Widerruf erfolgten Verarbeitung nicht berührt.</p>
+    <p>Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten durch uns zu beschweren.</p>
+
+    <h2 id="sicherheit">6. Datensicherheit</h2>
+    <p>Wir verwenden innerhalb des Website-Besuchs das verbreitete SSL-Verfahren (Secure Socket Layer) in Verbindung mit der jeweils höchsten Verschlüsselungsstufe, die von Ihrem Browser unterstützt wird. In der Regel handelt es sich dabei um eine 256-Bit-Verschlüsselung. Falls Ihr Browser keine 256-Bit-Verschlüsselung unterstützt, greifen wir stattdessen auf 128-Bit-v3-Technologie zurück.</p>
+    <p>Ob eine einzelne Seite unseres Internetauftrittes verschlüsselt übertragen wird, erkennen Sie an der geschlossenen Darstellung des Schüssel- beziehungsweise Schloss-Symbols in der unteren Statusleiste Ihres Browsers.</p>
+    <p>Wir bedienen uns im Übrigen geeigneter technischer und organisatorischer Sicherheitsmaßnahmen, um Ihre Daten gegen zufällige oder vorsätzliche Manipulationen, teilweisen oder vollständigen Verlust, Zerstörung oder gegen den unbefugten Zugriff Dritter zu schützen. Unsere Sicherheitsmaßnahmen werden entsprechend der technologischen Entwicklung fortlaufend verbessert.</p>
+
+    <h2 id="aenderungen">7. Aktualität und Änderung dieser Datenschutzerklärung</h2>
+    <p>Diese Datenschutzerklärung ist aktuell gültig und hat den Stand: Juni 2024.</p>
+    <p>Durch die Weiterentwicklung unserer Website und Angebote darüber oder aufgrund geänderter gesetzlicher beziehungsweise behördlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung zu ändern. Die jeweils aktuelle Datenschutzerklärung kann jederzeit auf der Website unter dieser URL von Ihnen abgerufen und ausgedruckt werden.</p>
+
+  </div>
+
+  <footer>
+    <p class="footer-logo">Bodendesign Schubert</p>
+    <ul class="footer-links">
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+      <li><a href="index.html#kontakt">Kontakt</a></li>
+    </ul>
+    <p class="footer-copy">© 2024 Bodendesign Schubert</p>
+  </footer>
+
+</body>
+</html>

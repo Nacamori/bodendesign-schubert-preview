@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin – Bodendesign Schubert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    /* ── Tokens ──────────────────────────────────── */
+    :root {
+      --graphite:   #1C1917;
+      --graphite-2: #292524;
+      --graphite-3: #3C3835;
+      --stone:      #78716C;
+      --muted:      #A8A29E;
+      --border:     rgba(255,255,255,0.07);
+      --copper:     #9C6B3C;
+      --copper-l:   #B8865A;
+      --cream:      #F6F1E9;
+      --cream-d:    #EDE6D9;
+      --warm-white: #FDFAF5;
+      --success:    #4A7C59;
+      --error:      #9B2335;
+      --sidebar-w:  240px;
+      --topbar-h:   56px;
+      --font:       'DM Sans', system-ui, sans-serif;
+      --font-d:     'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* ── Reset ───────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 15px; }
+    body { font-family: var(--font); background: var(--cream); color: var(--graphite); -webkit-font-smoothing: antialiased; }
+    input, textarea, select, button { font-family: var(--font); }
+    a { color: var(--copper); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ── Login Screen ────────────────────────────── */
+    #login-screen {
+      position: fixed; inset: 0; z-index: 999;
+      background: var(--graphite);
+      display: flex; align-items: center; justify-content: center;
+    }
+    #login-screen.hidden { display: none; }
+    .login-box {
+      background: var(--graphite-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3rem 2.5rem;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+    .login-logo {
+      font-family: var(--font-d);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--warm-white);
+      margin-bottom: 0.25rem;
+    }
+    .login-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .login-label {
+      display: block;
+      text-align: left;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .login-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--graphite-3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--warm-white);
+      font-size: 0.95rem;
+      outline: none;
+      margin-bottom: 1.25rem;
+      transition: border-color 0.2s;
+    }
+    .login-input:focus { border-color: var(--copper); }
+    .login-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--copper);
+      color: var(--warm-white);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+    .login-btn:hover { background: var(--copper-l); }
+    .login-error {
+      font-size: 0.82rem;
+      color: #E87070;
+      margin-top: 0.75rem;
+      min-height: 1.2em;
+    }
+    .login-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+
+    /* ── Layout ──────────────────────────────────── */
+    #app { display: flex; min-height: 100vh; }
+
+    /* ── Sidebar ─────────────────────────────────── */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--graphite);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 50;
+      overflow-y: auto;
+    }
+    .sidebar-header {
+      padding: 1.5rem 1.25rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-logo {
+      font-family: var(--font-d);
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--warm-white);
+      display: block;
+      line-height: 1.2;
+    }
+    .sidebar-badge {
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--copper-l);
+      background: rgba(156,107,60,0.15);
+      border: 1px solid rgba(156,107,60,0.25);
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+    }
+    .sidebar-nav { flex: 1; padding: 1rem 0; }
+    .nav-section-label {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--stone);
+      padding: 0.75rem 1.25rem 0.35rem;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+      cursor: pointer;
+      border-left: 2px solid transparent;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+      user-select: none;
+    }
+    .nav-item:hover { color: var(--warm-white); background: rgba(255,255,255,0.04); }
+    .nav-item.active { color: var(--warm-white); border-left-color: var(--copper); background: rgba(156,107,60,0.08); }
+    .nav-item svg { flex-shrink: 0; opacity: 0.7; }
+    .nav-item.active svg { opacity: 1; }
+    .sidebar-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .btn-preview {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.65rem;
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-preview:hover { background: rgba(255,255,255,0.1); color: var(--warm-white); }
+    .btn-logout {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.55rem;
+      background: transparent;
+      color: var(--stone);
+      border: none;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .btn-logout:hover { color: #E87070; }
+
+    /* ── Main ────────────────────────────────────── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      height: var(--topbar-h);
+      background: rgba(246,241,233,0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+    .topbar-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--graphite);
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .btn-reset {
+      padding: 0.5rem 1rem;
+      background: transparent;
+      color: var(--stone);
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-reset:hover { border-color: #9B2335; color: #9B2335; }
+    .btn-save {
+      padding: 0.5rem 1.25rem;
+      background: var(--graphite);
+      color: var(--warm-white);
+      border: none;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .btn-save:hover { background: var(--copper); }
+    .btn-save.saving { opacity: 0.7; pointer-events: none; }
+
+    /* ── Toast ───────────────────────────────────── */
+    #toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      padding: 0.85rem 1.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: #fff;
+      background: var(--success);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+    #toast.error { background: var(--error); }
+
+    /* ── Content area ────────────────────────────── */
+    .content-area {
+      padding: 2rem;
+      flex: 1;
+    }
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+
+    /* ── Cards / Groups ──────────────────────────── */
+    .edit-card {
+      background: var(--warm-white);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 6px;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+    }
+    .edit-card-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .edit-card-title {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--graphite);
+      letter-spacing: 0.04em;
+    }
+    .edit-card-tag {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--cream);
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+    }
+    .edit-card-body { padding: 1.25rem; }
+    .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .edit-grid.cols-1 { grid-template-columns: 1fr; }
+    .edit-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    /* ── Form fields ─────────────────────────────── */
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field-full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field input[type="url"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      background: var(--cream);
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--graphite);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+    .field textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--copper);
+      box-shadow: 0 0 0 3px rgba(156,107,60,0.1);
+    }
+    .field-hint {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* ── Image field ─────────────────────────────── */
+    .img-field { grid-column: 1 / -1; }
+    .img-preview-wrap {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    .img-preview {
+      width: 140px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: var(--cream-d);
+    }
+    .img-controls { display: flex; flex-direction: column; gap: 0.6rem; }
+    .img-url-row { display: flex; gap: 0.5rem; }
+    .img-url-row input { flex: 1; }
+    .btn-upload {
+      padding: 0.6rem 0.9rem;
+      background: var(--cream-d);
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--graphite);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .btn-upload:hover { background: var(--copper); color: #fff; border-color: var(--copper); }
+    .file-input-hidden { display: none; }
+
+    /* ── Accordion ───────────────────────────────── */
+    .accordion { margin-bottom: 0.75rem; }
+    .accordion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.25rem;
+      cursor: pointer;
+      user-select: none;
+      background: var(--warm-white);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    .accordion-header:hover { background: var(--cream); }
+    .accordion-header.open { border-radius: 6px 6px 0 0; border-bottom: none; }
+    .accordion-header-left { display: flex; align-items: center; gap: 0.75rem; }
+    .accordion-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--cream-d);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--copper);
+      flex-shrink: 0;
+    }
+    .accordion-title {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--graphite);
+    }
+    .accordion-chevron {
+      color: var(--muted);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+    .accordion-header.open .accordion-chevron { transform: rotate(180deg); }
+    .accordion-body {
+      display: none;
+      padding: 1.25rem;
+      background: var(--warm-white);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+    }
+    .accordion-body.open { display: block; }
+
+    /* ── Dashboard ───────────────────────────────── */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .dash-card {
+      background: var(--warm-white);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 6px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-align: center;
+    }
+    .dash-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+    .dash-card-icon { font-size: 1.75rem; margin-bottom: 0.6rem; }
+    .dash-card-title { font-size: 0.85rem; font-weight: 500; color: var(--graphite); margin-bottom: 0.25rem; }
+    .dash-card-desc { font-size: 0.75rem; font-weight: 300; color: var(--muted); }
+    .welcome-banner {
+      background: linear-gradient(135deg, var(--graphite) 0%, var(--graphite-3) 100%);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .welcome-text h2 {
+      font-family: var(--font-d);
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--warm-white);
+      margin-bottom: 0.4rem;
+    }
+    .welcome-text p { font-size: 0.85rem; font-weight: 300; color: var(--muted); }
+    .welcome-actions { display: flex; gap: 0.75rem; flex-shrink: 0; }
+    .btn-outline-light {
+      padding: 0.6rem 1.25rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px;
+      color: var(--warm-white);
+      background: transparent;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.1); }
+    .btn-copper-light {
+      padding: 0.6rem 1.25rem;
+      background: var(--copper);
+      border: none;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .btn-copper-light:hover { background: var(--copper-l); }
+
+    /* ── Divider ─────────────────────────────────── */
+    .section-divider {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 1.75rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-divider::after { content: ''; flex: 1; height: 1px; background: rgba(0,0,0,0.07); }
+
+    /* ── Password change ─────────────────────────── */
+    .pwd-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 0.75rem;
+      align-items: end;
+    }
+    .pwd-form .btn-save-pwd {
+      padding: 0.6rem 1rem;
+      background: var(--graphite);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      white-space: nowrap;
+      height: 36px;
+      transition: background 0.2s;
+    }
+    .pwd-form .btn-save-pwd:hover { background: var(--copper); }
+  </style>
+</head>
+<body>
+
+<!-- ── Login ─────────────────────────────────────── -->
+<div id="login-screen">
+  <div class="login-box">
+    <p class="login-logo">Bodendesign Schubert</p>
+    <p class="login-sub">Admin · Zugang</p>
+    <label class="login-label" for="pwd-input">Passwort</label>
+    <input class="login-input" type="password" id="pwd-input" placeholder="••••••••" autocomplete="current-password">
+    <button class="login-btn" id="login-btn">Anmelden</button>
+    <p class="login-error" id="login-error"></p>
+    <p class="login-hint">Standard-Passwort: <code style="color:var(--copper-l)">schubert2024</code></p>
+  </div>
+</div>
+
+<!-- ── App ───────────────────────────────────────── -->
+<div id="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-logo">Bodendesign Schubert</span>
+      <span class="sidebar-badge">Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Übersicht</div>
+      <div class="nav-item active" data-section="dashboard">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+        Dashboard
+      </div>
+
+      <div class="nav-section-label">Inhalte</div>
+      <div class="nav-item" data-section="allgemein">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5" r="2.5"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg>
+        Allgemein
+      </div>
+      <div class="nav-item" data-section="hero">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="14" height="10" rx="1.5"/><path d="M1 6h14"/></svg>
+        Hero
+      </div>
+      <div class="nav-item" data-section="leistungen">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h12M2 8h8M2 11h10"/></svg>
+        Leistungen
+      </div>
+      <div class="nav-item" data-section="galerie">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="14" height="10" rx="1"/><circle cx="5.5" cy="6.5" r="1.5"/><path d="M1 11l4-3.5 3 3 2-2 5 4.5"/></svg>
+        Galerie
+      </div>
+      <div class="nav-item" data-section="ueberuns">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2l1.5 3.5H14l-3.5 2.5 1.5 3.5L8 9.5 4 11.5l1.5-3.5L2 5.5h4.5z"/></svg>
+        Über uns
+      </div>
+      <div class="nav-item" data-section="prozess">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="3" cy="8" r="2"/><circle cx="8" cy="8" r="2"/><circle cx="13" cy="8" r="2"/><path d="M5 8h1M10 8h1"/></svg>
+        Prozess
+      </div>
+      <div class="nav-item" data-section="cta">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h9M8 5l4 3-4 3"/></svg>
+        CTA & Kontakt
+      </div>
+
+      <div class="nav-section-label">Einstellungen</div>
+      <div class="nav-item" data-section="einstellungen">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M3.2 12.8l1.4-1.4M11.4 4.6l1.4-1.4"/></svg>
+        Einstellungen
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" target="_blank" class="btn-preview">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 2H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7"/><path d="M10 1h3v3M13 1l-6 6"/></svg>
+        Website ansehen
+      </a>
+      <button class="btn-logout" id="logout-btn">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2H11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H8M5 9.5L1.5 6.5 5 3.5M1.5 6.5H9"/></svg>
+        Abmelden
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="topbar">
+      <span class="topbar-title" id="topbar-title">Dashboard</span>
+      <div class="topbar-actions">
+        <button class="btn-reset" id="btn-reset">Zurücksetzen</button>
+        <button class="btn-save" id="btn-save">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 1H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4l-3-3z"/><path d="M9 1v4H4V1M4 8h6"/></svg>
+          Speichern
+        </button>
+      </div>
+    </div>
+
+    <div class="content-area">
+
+      <!-- ── Dashboard ──────────────────────────── -->
+      <div class="section-panel active" id="panel-dashboard">
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h2>Willkommen im Admin-Bereich</h2>
+            <p>Bearbeiten Sie Texte, Bilder und Kontaktdaten Ihrer Website direkt hier – ohne Code.</p>
+          </div>
+          <div class="welcome-actions">
+            <a href="index.html" target="_blank" class="btn-outline-light">Vorschau öffnen</a>
+            <button class="btn-copper-light" id="dash-save">Alle Änderungen speichern</button>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="dash-card" data-goto="allgemein">
+            <div class="dash-card-icon">🏢</div>
+            <div class="dash-card-title">Allgemein</div>
+            <div class="dash-card-desc">Firmenname, Telefon, E-Mail, Adresse</div>
+          </div>
+          <div class="dash-card" data-goto="hero">
+            <div class="dash-card-icon">🖼️</div>
+            <div class="dash-card-title">Hero</div>
+            <div class="dash-card-desc">Headline, Bild, CTA-Texte</div>
+          </div>
+          <div class="dash-card" data-goto="leistungen">
+            <div class="dash-card-icon">🔨</div>
+            <div class="dash-card-title">Leistungen</div>
+            <div class="dash-card-desc">Leistungen hinzufügen & bearbeiten</div>
+          </div>
+          <div class="dash-card" data-goto="galerie">
+            <div class="dash-card-icon">📸</div>
+            <div class="dash-card-title">Galerie</div>
+            <div class="dash-card-desc">6 Bilder hochladen oder verlinken</div>
+          </div>
+          <div class="dash-card" data-goto="ueberuns">
+            <div class="dash-card-icon">⭐</div>
+            <div class="dash-card-title">Über uns</div>
+            <div class="dash-card-desc">Vorteile, Erfahrungsjahre, Foto</div>
+          </div>
+          <div class="dash-card" data-goto="prozess">
+            <div class="dash-card-icon">📋</div>
+            <div class="dash-card-title">Prozess & CTA</div>
+            <div class="dash-card-desc">Ablauf, Call-to-Action, Kontakt</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Allgemein ──────────────────────────── -->
+      <div class="section-panel" id="panel-allgemein">
+        <div class="edit-card">
+          <div class="edit-card-header">
+            <span class="edit-card-title">Firmendaten</span>
+            <span class="edit-card-tag">Erscheint in Navigation & Footer</span>
+          </div>
+          <div class="edit-card-body">
+            <div class="edit-grid">
+              <div class="field">
+                <label>Firmenname</label>
+                <input type="text" data-key="company_name" placeholder="Bodendesign Schubert">
+              </div>
+              <div class="field">
+                <label>Telefonnummer</label>
+                <input type="tel" data-key="phone" placeholder="+49 (0) 000 / 000 000">
+              </div>
+              <div class="field">
+                <label>E-Mail</label>
+                <input type="email" data-key="email" placeholder="info@bodendesign-schubert.de">
+              </div>
+              <div class="field">
+                <label>Adresse</label>
+                <input type="text" data-key="address" placeholder="Musterstraße 1 · 12345 Musterstadt">
+              </div>
+              <div class="field">
+                <label>Öffnungszeiten</label>
+                <input type="text" data-key="hours" placeholder="Mo–Fr 8:00 – 17:00 Uhr">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="edit-card">
+          <div class="edit-card-header">
+            <span class="edit-card-title">Kontaktformular – Formspree</span>
+            <span class="edit-card-tag">Wohin gehen Anfragen?</span>
+          </div>
+          <div class="edit-card-body">
+            <div class="edit-grid cols-1">
+              <div class="field">
+                <label>Formspree Formular-ID</label>
+                <input type="text" data-key="formspree_id" placeholder="z.B. xabc1234">
+                <span class="field-hint">
+                  1. Kostenloses Konto erstellen auf <a href="https://formspree.io" target="_blank" rel="noopener" style="color:var(--copper)">formspree.io</a><br>
+                  2. Neues Formular anlegen → Ihre E-Mail-Adresse eingeben<br>
+                  3. Die Form-ID aus der URL kopieren (z.B. <code style="background:var(--cream-d);padding:.1rem .3rem;border-radius:2px;font-size:.78rem;">https://formspree.io/f/<strong>xabc1234</strong></code>)<br>
+                  4. Nur die ID hier eintragen und speichern → Anfragen kommen direkt in Ihr Postfach
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Hero ───────────────────────────────── -->
+      <div class="section-panel" id="panel-hero">
+        <div class="edit-card">
+          <div class="edit-card-header">
+            <span class="edit-card-title">Hero – Hauptbild & Überschrift</span>
+            <span class="edit-card-tag">Startseite oben</span>
+          </div>
+          <div class="edit-card-body">
+            <div class="edit-grid cols-1">
+              <div class="field img-field">
+                <label>Hintergrundbild</label>
+                <div class="img-preview-wrap">
+                  <img class="img-preview" id="prev-hero_bg_url" src="" alt="Hero Vorschau">
+                  <div class="img-controls">
+                    <div class="img-url-row">
+                      <input type="url" data-key="hero_bg_url" placeholder="https://... oder Datei hochladen">
+                      <button class="btn-upload" data-upload-for="hero_bg_url">↑ Hochladen</button>
+                      <input type="file" class="file-input-hidden" accept="image/*" data-file-key="hero_bg_url">
+                    </div>
+                    <span class="field-hint">Empfohlen: breites Querformat, min. 1800 × 900 px</span>
+                  </div>
+                </div>
+              </div>
+              <div class="edit-grid">
+                <div class="field">
+                  <label>Headline – Zeile 1</label>
+                  <input type="text" data-key="hero_h1_main" placeholder="Böden, die">
+                </div>
+                <div class="field">
+                  <label>Headline – Hervorhebung (kursiv)</label>
+                  <input type="text" data-key="hero_h1_em" placeholder="Räume verwandeln">
+                </div>
+                <div class="field field-full">
+                  <label>Subheadline</label>
+                  <textarea data-key="hero_sub" rows="2"></textarea>
+                </div>
+                <div class="field">
+                  <label>CTA-Button 1 Text</label>
+                  <input type="text" data-key="hero_cta1" placeholder="Kostenlose Beratung anfragen">
+                </div>
+                <div class="field">
+                  <label>CTA-Button 2 Text</label>
+                  <input type="text" data-key="hero_cta2" placeholder="Leistungen ansehen">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="edit-card">
+          <div class="edit-card-header">
+            <span class="edit-card-title">Trust-Zeile</span>
+            <span class="edit-card-tag">Kleine Vertrauenspunkte unter den Buttons</span>
+          </div>
+          <div class="edit-card-body">
+            <div class="edit-grid cols-3" style="grid-template-columns:repeat(4,1fr)">
+              <div class="field"><label>Punkt 1</label><input type="text" data-key="trust_1"></div>
+              <div class="field"><label>Punkt 2</label><input type="text" data-key="trust_2"></div>
+              <div class="field"><label>Punkt 3</label><input type="text" data-key="trust_3"></div>
+              <div class="field"><label>Punkt 4</label><input type="text" data-key="trust_4"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Leistungen ─────────────────────────── -->
+      <div class="section-panel" id="panel-leistungen">
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:1rem;">Leistungen hinzufügen, bearbeiten, entfernen und sortieren.</p>
+        <div id="leistungen-accordions"></div>
+        <button id="btn-add-svc" style="margin-top:1rem;display:inline-flex;align-items:center;gap:0.5rem;padding:0.6rem 1.2rem;background:var(--copper);color:#fff;border:none;border-radius:6px;font-size:0.82rem;font-weight:500;cursor:pointer;letter-spacing:0.04em;">
+          + Leistung hinzufügen
+        </button>
+      </div>
+
+      <!-- ── Galerie ────────────────────────────── -->
+      <div class="section-panel" id="panel-galerie">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.75rem;">
+          <p style="font-size:.82rem;color:var(--muted);">Bilder per URL oder Datei-Upload hinzufügen. Das erste Bild wird breiter dargestellt.</p>
+          <button id="btn-add-gal" style="display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;background:var(--copper);color:#fff;border:none;border-radius:4px;font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .2s;">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 2v10M2 7h10"/></svg>
+            Bild hinzufügen
+          </button>
+        </div>
+        <div id="galerie-cards"></div>
+      </div>
+
+      <!-- ── Über uns ───────────────────────────── -->
+      <div class="section-panel" id="panel-ueberuns">
+        <div class="edit-card">
+          <div class="edit-card-header">
+            <span class="edit-card-title">Foto & Zahlen</span>
+          </div>
+          <div class="edit-card-body">
+            <div class="edit-grid cols-1">
+              <div class="field img-field">
+                <label>Foto (Über-uns-Bereich)</label>
+                <div class="img-preview-wrap">
+                  <img class="img-preview" id="prev-trust_photo_url" src="" alt="Über-uns-Foto">
+                  <div class="img-controls">
+                    <div class="img-url-row">
+                      <input type="url" data-key="trust_photo_url" placeholder="https://...">
+                      <button class="btn-upload" data-upload-for="trust_photo_url">↑ Hochladen</button>
+                      <input type="file" class="file-input-hidden" accept="image/*" data-file-key="trust_photo_url">
+                    </div>
+                    <span class="field-hint">Empfohlen: Hochformat, min. 800 × 1000 px</span>
+                  </div>
+                </div>
+              </div>
+              <div class="edit-grid">
+                <div class="field">
+                  <label>Erfahrungsjahre (Badge)</label>
+                  <input type="text" data-key="trust_years" placeholder="15+">
+                </div>
+                <div class="field field-full">
+                  <label>Einleitungstext</label>
+                  <textarea data-key="trust_section_intro" rows="3"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-divider">4 Vorteile</div>
+        <div id="advantages-cards"></div>
+      </div>
+
+      <!-- ── Prozess ────────────────────────────── -->
+      <div class="section-panel" id="panel-prozess">
+        <div id="prozess-cards"></div>
+      </div>
+
+      <!-- ── CTA & Kontakt ──────────────────────── -->
+      <div class="section-panel" id="panel-cta">
+        <div class="edit-card">
+          <div class="edit-card-header">
+            <span class="edit-card-title">CTA-Abschnitt</span>
+            <span class="edit-card-tag">Dunkelgrüner Bereich vor Kontakt</span>
+          </div>
+          <div class="edit-card-body">
+            <div class="edit-grid">
+              <div class="field">
+                <label>Headline – Zeile 1</label>
+                <input type="text" data-key="cta_h_main">
+              </div>
+              <div class="field">
+                <label>Headline – Hervorhebung (kursiv)</label>
+                <input type="text" data-key="cta_h_em">
+              </div>
+              <div class="field field-full">
+                <label>Text</label>
+                <textarea data-key="cta_text" rows="2"></textarea>
+              </div>
+              <div class="field">
+                <label>Button-Text</label>
+                <input type="text" data-key="cta_btn">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="edit-card">
+          <div class="edit-card-header">
+            <span class="edit-card-title">Kontaktdaten</span>
+            <span class="edit-card-tag">Kontaktbereich auf der Website</span>
+          </div>
+          <div class="edit-card-body">
+            <div class="edit-grid">
+              <div class="field"><label>Telefon</label><input type="tel" data-key="phone"></div>
+              <div class="field"><label>E-Mail</label><input type="email" data-key="email"></div>
+              <div class="field"><label>Adresse</label><input type="text" data-key="address"></div>
+              <div class="field"><label>Öffnungszeiten</label><input type="text" data-key="hours"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Einstellungen ──────────────────────── -->
+      <div class="section-panel" id="panel-einstellungen">
+        <div class="edit-card">
+          <div class="edit-card-header">
+            <span class="edit-card-title">Admin-Passwort ändern</span>
+          </div>
+          <div class="edit-card-body">
+            <div class="pwd-form">
+              <div class="field">
+                <label>Neues Passwort</label>
+                <input type="password" id="new-pwd" placeholder="Neues Passwort">
+              </div>
+              <div class="field">
+                <label>Wiederholen</label>
+                <input type="password" id="new-pwd-2" placeholder="Passwort wiederholen">
+              </div>
+              <button class="btn-save-pwd" id="btn-change-pwd">Speichern</button>
+            </div>
+            <p style="font-size:.75rem;color:var(--muted);margin-top:.75rem;">Das Passwort wird lokal im Browser gespeichert.</p>
+          </div>
+        </div>
+        <div class="edit-card">
+          <div class="edit-card-header">
+            <span class="edit-card-title">Inhalte zurücksetzen</span>
+          </div>
+          <div class="edit-card-body">
+            <p style="font-size:.88rem;font-weight:300;color:var(--stone);margin-bottom:1rem;">Alle bearbeiteten Inhalte werden auf die Original-Standardwerte zurückgesetzt. Diese Aktion kann nicht rückgängig gemacht werden.</p>
+            <button class="btn-reset" id="btn-reset-all" style="color:#9B2335;border-color:#9B2335;">Alle Inhalte zurücksetzen</button>
+          </div>
+        </div>
+        <div class="edit-card">
+          <div class="edit-card-header">
+            <span class="edit-card-title">Hinweis zu Bildern</span>
+          </div>
+          <div class="edit-card-body">
+            <p style="font-size:.88rem;font-weight:300;color:var(--stone);line-height:1.7;">Hochgeladene Bilder werden als Base64 im Browser-Speicher (localStorage) gespeichert. Der Speicher ist auf ca. <strong>5–10 MB</strong> begrenzt. Für größere Bildmengen empfiehlt sich ein Hosting-Dienst (z.B. Hostinger Dateiverwaltung) und die Verwendung von Bild-URLs.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content-area -->
+  </main>
+</div><!-- /app -->
+
+<div id="toast"></div>
+
+<script src="cms.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ── Password ────────────────────────────────── */
+  const PWD_KEY = 'bds_admin_pwd';
+  const SESSION_KEY = 'bds_admin_session';
+
+  function getPassword() {
+    return localStorage.getItem(PWD_KEY) || 'schubert2024';
+  }
+
+  /* ── Login ───────────────────────────────────── */
+  const loginScreen = document.getElementById('login-screen');
+  const pwdInput    = document.getElementById('pwd-input');
+  const loginBtn    = document.getElementById('login-btn');
+  const loginError  = document.getElementById('login-error');
+
+  function checkSession() {
+    return sessionStorage.getItem(SESSION_KEY) === '1';
+  }
+  function startSession() {
+    sessionStorage.setItem(SESSION_KEY, '1');
+  }
+  function endSession() {
+    sessionStorage.removeItem(SESSION_KEY);
+  }
+
+  loginBtn.addEventListener('click', doLogin);
+  pwdInput.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+  function doLogin() {
+    if (pwdInput.value === getPassword()) {
+      startSession();
+      loginScreen.classList.add('hidden');
+      init();
+    } else {
+      loginError.textContent = 'Falsches Passwort. Bitte erneut versuchen.';
+      pwdInput.value = '';
+      pwdInput.focus();
+    }
+  }
+
+  document.getElementById('logout-btn').addEventListener('click', () => {
+    endSession();
+    location.reload();
+  });
+
+  /* ── Init ────────────────────────────────────── */
+  function init() {
+    buildDynamicSections();
+    populateAllFields();
+    bindNav();
+    bindSave();
+    bindUploads();
+    bindImageUrlLivePreviews();
+  }
+
+  /* ── Navigation ──────────────────────────────── */
+  const navItems = document.querySelectorAll('.nav-item[data-section]');
+  const panels   = document.querySelectorAll('.section-panel');
+  const titles   = {
+    dashboard:'Dashboard', allgemein:'Allgemein', hero:'Hero',
+    leistungen:'Leistungen', galerie:'Galerie', ueberuns:'Über uns',
+    prozess:'Prozess', cta:'CTA & Kontakt', einstellungen:'Einstellungen'
+  };
+
+  function showSection(id) {
+    navItems.forEach(n => n.classList.toggle('active', n.dataset.section === id));
+    panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+    document.getElementById('topbar-title').textContent = titles[id] || id;
+  }
+
+  function bindNav() {
+    navItems.forEach(item => {
+      item.addEventListener('click', () => showSection(item.dataset.section));
+    });
+    document.querySelectorAll('[data-goto]').forEach(el => {
+      el.addEventListener('click', () => showSection(el.dataset.goto));
+    });
+    document.getElementById('dash-save').addEventListener('click', saveAll);
+  }
+
+  /* ── Gallery state ──────────────────────────── */
+  let galleryCMS = [];
+  let servicesCMS = [];
+
+  function renderServicesAdmin() {
+    const container = document.getElementById('leistungen-accordions');
+    if (!container) return;
+    container.innerHTML = '';
+    servicesCMS.forEach(function(svc, i) {
+      const num = String(i + 1).padStart(2, '0');
+      const div = document.createElement('div');
+      div.className = 'edit-card';
+      div.style.marginBottom = '0.75rem';
+      div.innerHTML =
+        '<div class="edit-card-header" style="display:flex;align-items:center;gap:0.75rem;">' +
+          '<div class="accordion-num">' + num + '</div>' +
+          '<span class="edit-card-title" style="flex:1;">' + (svc.title || 'Neue Leistung') + '</span>' +
+          '<div style="display:flex;gap:0.4rem;">' +
+            '<button class="btn-icon svc-up" title="Nach oben" ' + (i === 0 ? 'disabled' : '') + '>↑</button>' +
+            '<button class="btn-icon svc-down" title="Nach unten" ' + (i === servicesCMS.length - 1 ? 'disabled' : '') + '>↓</button>' +
+            '<button class="btn-icon svc-del" title="Entfernen" style="color:#c0392b;">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="edit-card-body">' +
+          '<div class="edit-grid cols-1">' +
+            '<div class="field"><label>Titel</label><input type="text" class="svc-title" value="' + svc.title.replace(/"/g, '&quot;') + '" placeholder="Leistungsname"></div>' +
+            '<div class="field"><label>Beschreibungstext</label><textarea class="svc-text" rows="3">' + svc.text + '</textarea></div>' +
+          '</div>' +
+        '</div>';
+      /* sync title to header on input */
+      const titleInput = div.querySelector('.svc-title');
+      const textArea = div.querySelector('.svc-text');
+      const headerTitle = div.querySelector('.edit-card-title');
+      titleInput.addEventListener('input', function() {
+        servicesCMS[i].title = this.value;
+        headerTitle.textContent = this.value || 'Neue Leistung';
+      });
+      textArea.addEventListener('input', function() { servicesCMS[i].text = this.value; });
+      div.querySelector('.svc-up').addEventListener('click', function() {
+        if (i > 0) { var t = servicesCMS[i]; servicesCMS[i] = servicesCMS[i-1]; servicesCMS[i-1] = t; renderServicesAdmin(); }
+      });
+      div.querySelector('.svc-down').addEventListener('click', function() {
+        if (i < servicesCMS.length - 1) { var t = servicesCMS[i]; servicesCMS[i] = servicesCMS[i+1]; servicesCMS[i+1] = t; renderServicesAdmin(); }
+      });
+      div.querySelector('.svc-del').addEventListener('click', function() {
+        if (servicesCMS.length <= 1) return;
+        if (confirm('Leistung "' + (svc.title || 'Neue Leistung') + '" entfernen?')) {
+          servicesCMS.splice(i, 1);
+          renderServicesAdmin();
+        }
+      });
+      container.appendChild(div);
+    });
+  }
+
+  function renderGalleryAdmin() {
+    const container = document.getElementById('galerie-cards');
+    container.innerHTML = '';
+    galleryCMS.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'edit-card';
+      card.style.marginBottom = '1rem';
+      const isFirst = idx === 0;
+      card.innerHTML = `
+        <div class="edit-card-header">
+          <span class="edit-card-title">
+            ${isFirst ? '⭐ ' : ''}Bild ${idx + 1}${isFirst ? ' <span style="font-size:.7rem;color:var(--muted);font-weight:400;">(Hauptbild – wird breiter dargestellt)</span>' : ''}
+          </span>
+          <div style="display:flex;gap:.5rem;align-items:center;">
+            ${idx > 0 ? `<button data-gal-up="${idx}" style="padding:.3rem .6rem;background:var(--cream-d);border:none;border-radius:3px;cursor:pointer;font-size:.75rem;" title="Nach oben">↑</button>` : ''}
+            ${idx < galleryCMS.length - 1 ? `<button data-gal-down="${idx}" style="padding:.3rem .6rem;background:var(--cream-d);border:none;border-radius:3px;cursor:pointer;font-size:.75rem;" title="Nach unten">↓</button>` : ''}
+            <button data-gal-del="${idx}" style="padding:.3rem .6rem;background:transparent;border:1px solid #fca5a5;border-radius:3px;cursor:pointer;font-size:.72rem;color:#9B2335;" title="Löschen">✕ Löschen</button>
+          </div>
+        </div>
+        <div class="edit-card-body">
+          <div class="edit-grid cols-1">
+            <div class="field img-field">
+              <label>Bild</label>
+              <div class="img-preview-wrap">
+                <img class="img-preview gal-adm-prev" data-gal-idx="${idx}" src="${item.url || ''}" alt="Vorschau" onerror="this.src=''">
+                <div class="img-controls">
+                  <div class="img-url-row">
+                    <input type="url" class="gal-field" data-gal-idx="${idx}" data-gal-field="url" placeholder="https://..." value="${item.url || ''}">
+                    <button class="btn-upload gal-upload-btn" data-gal-idx="${idx}">↑ Hochladen</button>
+                    <input type="file" class="file-input-hidden gal-file-input" accept="image/*" data-gal-idx="${idx}">
+                  </div>
+                  <span class="field-hint">Empfohlen: Querformat, min. 600 × 400 px</span>
+                </div>
+              </div>
+            </div>
+            <div class="edit-grid">
+              <div class="field">
+                <label>Bildunterschrift (Overlay-Text)</label>
+                <input type="text" class="gal-field" data-gal-idx="${idx}" data-gal-field="label" placeholder="z.B. Parkett · Wohnraum" value="${item.label || ''}">
+              </div>
+              <div class="field">
+                <label>Alt-Text (Barrierefreiheit &amp; SEO)</label>
+                <input type="text" class="gal-field" data-gal-idx="${idx}" data-gal-field="alt" placeholder="z.B. Heller Eichenparkett im Wohnzimmer" value="${item.alt || ''}">
+              </div>
+              <div class="field">
+                <label>Kategorie (für Filter)</label>
+                <select class="gal-field" data-gal-idx="${idx}" data-gal-field="category">
+                  <option value="wohnraum" ${item.category==='wohnraum'?'selected':''}>Wohnraum</option>
+                  <option value="buero"    ${item.category==='buero'?'selected':''}>Büro</option>
+                  <option value="treppe"   ${item.category==='treppe'?'selected':''}>Treppe</option>
+                  <option value="renovierung" ${item.category==='renovierung'?'selected':''}>Renovierung</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      container.appendChild(card);
+    });
+
+    /* Bind gallery events */
+    container.querySelectorAll('.gal-field').forEach(el => {
+      el.addEventListener('input', e => {
+        const i = +el.dataset.galIdx;
+        const f = el.dataset.galField;
+        galleryCMS[i][f] = el.value;
+        if (f === 'url') {
+          const prev = container.querySelector(`.gal-adm-prev[data-gal-idx="${i}"]`);
+          if (prev) prev.src = el.value;
+        }
+      });
+      el.addEventListener('change', e => {
+        const i = +el.dataset.galIdx;
+        const f = el.dataset.galField;
+        galleryCMS[i][f] = el.value;
+      });
+    });
+
+    container.querySelectorAll('.gal-upload-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const fileInput = container.querySelector(`.gal-file-input[data-gal-idx="${btn.dataset.galIdx}"]`);
+        if (fileInput) fileInput.click();
+      });
+    });
+
+    container.querySelectorAll('.gal-file-input').forEach(input => {
+      input.addEventListener('change', () => {
+        const file = input.files[0];
+        if (!file) return;
+        const idx = +input.dataset.galIdx;
+        const reader = new FileReader();
+        reader.onload = e => {
+          const dataUrl = e.target.result;
+          galleryCMS[idx].url = dataUrl;
+          const urlInput = container.querySelector(`input.gal-field[data-gal-idx="${idx}"][data-gal-field="url"]`);
+          const prev = container.querySelector(`.gal-adm-prev[data-gal-idx="${idx}"]`);
+          if (urlInput) urlInput.value = dataUrl;
+          if (prev) prev.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+        input.value = '';
+      });
+    });
+
+    container.querySelectorAll('[data-gal-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = +btn.dataset.galDel;
+        if (galleryCMS.length <= 1) return showToast('Mindestens 1 Bild erforderlich.', true);
+        if (confirm('Bild ' + (idx + 1) + ' löschen?')) {
+          galleryCMS.splice(idx, 1);
+          renderGalleryAdmin();
+        }
+      });
+    });
+
+    container.querySelectorAll('[data-gal-up]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = +btn.dataset.galUp;
+        if (idx <= 0) return;
+        [galleryCMS[idx - 1], galleryCMS[idx]] = [galleryCMS[idx], galleryCMS[idx - 1]];
+        renderGalleryAdmin();
+      });
+    });
+
+    container.querySelectorAll('[data-gal-down]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = +btn.dataset.galDown;
+        if (idx >= galleryCMS.length - 1) return;
+        [galleryCMS[idx], galleryCMS[idx + 1]] = [galleryCMS[idx + 1], galleryCMS[idx]];
+        renderGalleryAdmin();
+      });
+    });
+  }
+
+  /* ── Build dynamic sections ──────────────────── */
+  const ADV = [
+    { num:1, label:'Vorteil 1', kpre:'adv1' },
+    { num:2, label:'Vorteil 2', kpre:'adv2' },
+    { num:3, label:'Vorteil 3', kpre:'adv3' },
+    { num:4, label:'Vorteil 4', kpre:'adv4' },
+  ];
+  const STEPS = [
+    { num:1, label:'Schritt 1', kpre:'step1' },
+    { num:2, label:'Schritt 2', kpre:'step2' },
+    { num:3, label:'Schritt 3', kpre:'step3' },
+    { num:4, label:'Schritt 4', kpre:'step4' },
+  ];
+  const GAL_LABELS = ['Wohnraum / Hauptbild','Bild 2','Bild 3','Bild 4','Bild 5','Bild 6'];
+
+  function buildDynamicSections() {
+    /* Leistungen – dynamic add/remove */
+    document.getElementById('btn-add-svc').addEventListener('click', function() {
+      servicesCMS.push({ title: 'Neue Leistung', text: '' });
+      renderServicesAdmin();
+    });
+
+    /* Galerie – dynamic (uses galleryCMS array) */
+    document.getElementById('btn-add-gal').addEventListener('click', () => {
+      galleryCMS.push({ url: '', label: '', alt: '', category: 'wohnraum' });
+      renderGalleryAdmin();
+    });
+
+    /* Advantages */
+    const advContainer = document.getElementById('advantages-cards');
+    ADV.forEach(a => {
+      const card = document.createElement('div');
+      card.className = 'edit-card';
+      card.style.marginBottom = '0.75rem';
+      card.innerHTML = `
+        <div class="edit-card-header">
+          <span class="edit-card-title">${a.label}</span>
+        </div>
+        <div class="edit-card-body">
+          <div class="edit-grid">
+            <div class="field"><label>Titel</label><input type="text" data-key="${a.kpre}_title"></div>
+            <div class="field"><label>Text</label><input type="text" data-key="${a.kpre}_text"></div>
+          </div>
+        </div>`;
+      advContainer.appendChild(card);
+    });
+
+    /* Prozess steps */
+    const prozessContainer = document.getElementById('prozess-cards');
+    STEPS.forEach(s => {
+      const card = document.createElement('div');
+      card.className = 'edit-card';
+      card.style.marginBottom = '0.75rem';
+      card.innerHTML = `
+        <div class="edit-card-header">
+          <span class="edit-card-title">Schritt ${s.num}</span>
+        </div>
+        <div class="edit-card-body">
+          <div class="edit-grid">
+            <div class="field"><label>Titel</label><input type="text" data-key="${s.kpre}_title"></div>
+            <div class="field"><label>Beschreibung</label><textarea data-key="${s.kpre}_text" rows="2"></textarea></div>
+          </div>
+        </div>`;
+      prozessContainer.appendChild(card);
+    });
+  }
+
+  /* ── Populate fields ─────────────────────────── */
+  function populateAllFields() {
+    const c = CMS.get();
+    document.querySelectorAll('[data-key]').forEach(el => {
+      const val = c[el.dataset.key];
+      if (val === undefined || Array.isArray(val)) return;
+      if (el.tagName === 'TEXTAREA') el.value = val;
+      else if (el.tagName === 'INPUT' || el.tagName === 'SELECT') el.value = val;
+    });
+    /* Services */
+    servicesCMS = Array.isArray(c.services) ? c.services.map(s => Object.assign({}, s)) : CMS.DEFAULTS.services.map(s => Object.assign({}, s));
+    renderServicesAdmin();
+    /* Gallery */
+    galleryCMS = Array.isArray(c.gallery) ? c.gallery.map(g => Object.assign({}, g)) : CMS.DEFAULT_GALLERY.slice();
+    renderGalleryAdmin();
+    /* Image previews for non-gallery images */
+    document.querySelectorAll('.img-preview[id^="prev-"]').forEach(img => {
+      const key = img.id.replace('prev-', '');
+      if (c[key]) img.src = c[key];
+    });
+  }
+
+  /* ── Collect form data ───────────────────────── */
+  function collectData() {
+    const c = CMS.get();
+    document.querySelectorAll('[data-key]').forEach(el => {
+      if (Array.isArray(c[el.dataset.key])) return; // handled separately
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') {
+        c[el.dataset.key] = el.value;
+      }
+    });
+    c.services = servicesCMS.map(s => Object.assign({}, s));
+    c.gallery = galleryCMS.map(g => Object.assign({}, g));
+    return c;
+  }
+
+  /* ── Save ────────────────────────────────────── */
+  function saveAll() {
+    const btn = document.getElementById('btn-save');
+    btn.classList.add('saving');
+    btn.textContent = 'Speichern…';
+
+    const data = collectData();
+    const ok = CMS.save(data);
+
+    setTimeout(() => {
+      btn.classList.remove('saving');
+      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 1H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4l-3-3z"/><path d="M9 1v4H4V1M4 8h6"/></svg> Speichern`;
+      showToast(ok ? '✓ Gespeichert! Änderungen sind live.' : '✗ Speichern fehlgeschlagen – Speicher voll?', !ok);
+    }, 400);
+  }
+
+  function bindSave() {
+    document.getElementById('btn-save').addEventListener('click', saveAll);
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      if (confirm('Alle Inhalte auf Standardwerte zurücksetzen?')) {
+        CMS.reset();
+        populateAllFields();
+        showToast('Inhalte zurückgesetzt.');
+      }
+    });
+    document.getElementById('btn-reset-all').addEventListener('click', () => {
+      if (confirm('Wirklich alle Inhalte zurücksetzen? Diese Aktion kann nicht rückgängig gemacht werden.')) {
+        CMS.reset();
+        populateAllFields();
+        showToast('Inhalte zurückgesetzt.');
+      }
+    });
+
+    /* Password change */
+    document.getElementById('btn-change-pwd').addEventListener('click', () => {
+      const a = document.getElementById('new-pwd').value;
+      const b = document.getElementById('new-pwd-2').value;
+      if (!a) return showToast('Bitte ein Passwort eingeben.', true);
+      if (a !== b) return showToast('Passwörter stimmen nicht überein.', true);
+      if (a.length < 6) return showToast('Passwort muss min. 6 Zeichen haben.', true);
+      localStorage.setItem(PWD_KEY, a);
+      document.getElementById('new-pwd').value = '';
+      document.getElementById('new-pwd-2').value = '';
+      showToast('Passwort geändert.');
+    });
+  }
+
+  /* ── Image uploads ───────────────────────────── */
+  function bindUploads() {
+    document.querySelectorAll('.btn-upload').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.uploadFor;
+        const fileInput = document.querySelector(`input[data-file-key="${key}"]`);
+        if (fileInput) fileInput.click();
+      });
+    });
+
+    document.querySelectorAll('.file-input-hidden').forEach(input => {
+      input.addEventListener('change', () => {
+        const file = input.files[0];
+        if (!file) return;
+        const key = input.dataset.fileKey;
+        const reader = new FileReader();
+        reader.onload = e => {
+          const dataUrl = e.target.result;
+          const urlInput = document.querySelector(`input[data-key="${key}"]`);
+          if (urlInput) urlInput.value = dataUrl;
+          const preview = document.getElementById('prev-' + key);
+          if (preview) preview.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+        input.value = ''; // reset so same file can be re-selected
+      });
+    });
+  }
+
+  /* ── Live image URL previews ─────────────────── */
+  function bindImageUrlLivePreviews() {
+    document.querySelectorAll('input[data-key$="_url"]').forEach(input => {
+      const key = input.dataset.key;
+      const preview = document.getElementById('prev-' + key);
+      if (!preview) return;
+      input.addEventListener('blur', () => {
+        if (input.value) preview.src = input.value;
+      });
+    });
+  }
+
+  /* ── Toast ───────────────────────────────────── */
+  let toastTimer;
+  function showToast(msg, isError) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = isError ? 'error show' : 'show';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.className = isError ? 'error' : ''; }, 3200);
+  }
+
+  /* ── Bootstrap: run AFTER all declarations ── */
+  if (checkSession()) {
+    loginScreen.classList.add('hidden');
+    init();
+  }
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Impressum – Bodendesign Schubert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:      #F6F1E9;
+      --graphite:   #1C1917;
+      --graphite-mid:#44403C;
+      --stone:      #78716C;
+      --copper:     #9C6B3C;
+      --warm-white: #FDFAF5;
+      --font-display:'Cormorant Garamond', Georgia, serif;
+      --font-body:  'DM Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--warm-white);
+      color: var(--graphite);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--copper); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Nav */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: rgba(253,250,245,0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--graphite);
+      text-decoration: none;
+      line-height: 1.1;
+    }
+    .nav-logo span {
+      display: block;
+      font-size: 0.65rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .nav-back:hover { color: var(--copper); text-decoration: none; }
+
+    /* Page */
+    .page-header {
+      background: var(--cream);
+      padding: 4rem 2.5rem 3rem;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 0.75rem;
+    }
+    .page-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--copper);
+    }
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      color: var(--graphite);
+      line-height: 1.1;
+    }
+
+    .content {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 4rem 2.5rem 6rem;
+    }
+    .content h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--graphite);
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .content h2:first-child { margin-top: 0; }
+    .content p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--graphite-mid);
+      margin-bottom: 0.75rem;
+      line-height: 1.8;
+    }
+    .content p strong {
+      font-weight: 500;
+      color: var(--graphite);
+    }
+    .info-block {
+      background: var(--cream);
+      border-left: 2px solid var(--copper);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      border-radius: 0 2px 2px 0;
+    }
+    .info-block p { margin-bottom: 0.25rem; }
+    .info-block p:last-child { margin-bottom: 0; }
+
+    /* Footer */
+    footer {
+      background: var(--graphite);
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--warm-white);
+    }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+    .footer-links a {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.08em;
+      transition: color 0.25s ease;
+    }
+    .footer-links a:hover { color: #C4A882; text-decoration: none; }
+    .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .page-header { padding: 3rem 1.25rem 2rem; }
+      .content { padding: 2.5rem 1.25rem 4rem; }
+      footer { flex-direction: column; text-align: center; padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      Bodendesign Schubert
+      <span>Fachbetrieb für Bodenverlegung</span>
+    </a>
+    <a href="index.html" class="nav-back">← Zurück zur Startseite</a>
+  </nav>
+
+  <div class="page-header">
+    <div style="max-width:48rem;margin:0 auto;">
+      <p class="page-eyebrow">Rechtliches</p>
+      <h1 class="page-title">Impressum</h1>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <h2>Angaben gemäß § 5 TMG</h2>
+    <div class="info-block">
+      <p><strong>Bodendesign Schubert</strong></p>
+      <p>Musterstraße 1</p>
+      <p>12345 Musterstadt</p>
+    </div>
+
+    <h2>Kontakt</h2>
+    <p><strong>Telefon:</strong> +49 (0) 000 / 000 000</p>
+    <p><strong>E-Mail:</strong> <a href="mailto:info@bodendesign-schubert.de">info@bodendesign-schubert.de</a></p>
+    <p><strong>Website:</strong> <a href="https://www.bodendesign-schubert.de">www.bodendesign-schubert.de</a></p>
+
+    <h2>Umsatzsteuer-Identifikationsnummer</h2>
+    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br>
+    <strong>DE 000 000 000</strong></p>
+
+    <h2>Berufsbezeichnung und berufsrechtliche Regelungen</h2>
+    <p><strong>Berufsbezeichnung:</strong> Bodenleger / Raumausstatter</p>
+    <p><strong>Zuständige Kammer:</strong> Handwerkskammer [Name der Kammer]</p>
+    <p><strong>Verliehen in:</strong> Deutschland</p>
+
+    <h2>Streitschlichtung</h2>
+    <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
+    <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr/</a></p>
+    <p>Unsere E-Mail-Adresse finden Sie oben im Impressum.</p>
+    <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+    <h2>Haftung für Inhalte</h2>
+    <p>Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht unter der Verpflichtung, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p>
+    <p>Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.</p>
+
+    <h2>Haftung für Links</h2>
+    <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.</p>
+    <p>Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
+
+    <h2>Urheberrecht</h2>
+    <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.</p>
+    <p>Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.</p>
+
+  </div>
+
+  <footer>
+    <p class="footer-logo">Bodendesign Schubert</p>
+    <ul class="footer-links">
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+      <li><a href="index.html#kontakt">Kontakt</a></li>
+    </ul>
+    <p class="footer-copy">© 2024 Bodendesign Schubert</p>
+  </footer>
+
+</body>
+</html>
