@@ -49,13 +49,13 @@
     ],
 
     /* ── Über uns ────────── */
-    trust_years:         '15+',
+    trust_years:         '25+',
     trust_photo_url:     'https://images.unsplash.com/photo-1616048056617-93b94a339009?w=800&q=80',
-    trust_section_intro: 'Seit Jahren verlegen wir Böden für anspruchsvolle Kunden – mit persönlichem Einsatz, handwerklichem Stolz und einem klaren Versprechen: Wir sind erst fertig, wenn Sie zufrieden sind.',
-    adv1_title: 'Persönliche Beratung',      adv1_text: 'Wir hören zu. Ihre Vorstellungen, Ihr Budget, Ihr Zeitplan – alles fließt in die Planung ein.',
-    adv2_title: 'Hochwertige Materialien',   adv2_text: 'Nur geprüfte Qualitätsware renommierter Hersteller – für Böden, die Jahrzehnte halten.',
-    adv3_title: 'Präzise Handwerksarbeit',   adv3_text: 'Millimetergenaue Ausführung, saubere Übergänge, perfekte Kanten – handwerklicher Anspruch auf höchstem Niveau.',
-    adv4_title: 'Termintreue & saubere Baustelle', adv4_text: 'Wir halten Termine ein, arbeiten sauber und hinterlassen keine Unordnung. Verlässlichkeit ist kein Extra.',
+    trust_section_intro: 'Ich bin Rico Schubert – ausgebildeter Parkettlegermeister mit über 25 Jahren Berufserfahrung. Seit 2001 bin ich selbstständig tätig. Ob Vorzimmer oder Festsaal, für mich stehen höchste Qualität und Ihre Zufriedenheit immer an erster Stelle.',
+    adv1_title: '🏆 Bester Lehrling 1995',        adv1_text: 'Ausgezeichnet als bester Lehrling der fünf neuen Bundesländer – Sachsen, Sachsen-Anhalt, Thüringen, Brandenburg und Mecklenburg-Vorpommern.',
+    adv2_title: '🥈 Bundesleistungswettbewerb',   adv2_text: 'Zweiter Platz beim Bundesleistungswettbewerb im Parkettlegerhandwerk. Spitzenleistung auf nationalem Niveau – bereits zu Beginn der Karriere.',
+    adv3_title: '🎓 Geprüfter Meisterbetrieb',    adv3_text: 'Ausbildung zum Parkettlegermeister 1999/2000. Seit über 20 Jahren führen wir Meisterarbeiten durch – und bilden seit 2002 selbst Lehrlinge aus.',
+    adv4_title: '🏛️ Innungsmitglied',             adv4_text: 'Seit 2012 Mitglied der Raumausstatterinnung Zwickau und Zwickauer Land. Geprüfte Qualität, Handwerkstradition und regionale Verlässlichkeit.',
 
     /* ── Prozess ─────────── */
     step1_title: 'Beratung & Aufmaß',      step1_text: 'Wir kommen zu Ihnen, besichtigen die Räume und nehmen ein genaues Aufmaß. So entstehen keine bösen Überraschungen.',

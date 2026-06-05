@@ -666,6 +666,133 @@
       opacity: 0.9;
     }
 
+    /* ── Award Badges ─────────────────────────────────── */
+    .award-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 2rem;
+    }
+    .award-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: rgba(156,107,60,0.12);
+      border: 1px solid rgba(156,107,60,0.25);
+      border-radius: 6px;
+      padding: 0.6rem 1rem;
+    }
+    .award-badge-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .award-badge div { display: flex; flex-direction: column; line-height: 1.3; }
+    .award-badge strong { font-size: 0.82rem; font-weight: 600; color: var(--warm-white); }
+    .award-badge span { font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+
+    /* ── Timeline ─────────────────────────────────────── */
+    .timeline {
+      margin-top: 3rem;
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.04);
+      border-radius: 4px;
+      border-left: 2px solid var(--copper);
+    }
+    .timeline-item {
+      display: flex;
+      gap: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      align-items: baseline;
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-year {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--copper);
+      letter-spacing: 0.08em;
+      min-width: 44px;
+      flex-shrink: 0;
+    }
+    .timeline-text {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+    }
+    .timeline-highlight .timeline-text {
+      color: rgba(255,255,255,0.85);
+      font-weight: 400;
+    }
+
+    /* ── Referenzen Section ───────────────────────────── */
+    .referenzen {
+      padding: 7rem 0;
+      background: var(--cream);
+    }
+    .referenzen-header {
+      text-align: center;
+      max-width: 44rem;
+      margin: 0 auto 3.5rem;
+    }
+    .referenzen-header .section-eyebrow { justify-content: center; }
+    .referenzen-header .section-eyebrow::before { display: none; }
+    .referenzen-sub {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--stone);
+      line-height: 1.7;
+    }
+    .referenzen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .ref-card {
+      background: var(--warm-white);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 4px;
+      padding: 1.75rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .ref-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--copper);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .ref-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .ref-card:hover::before { transform: scaleX(1); }
+    .ref-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+    .ref-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--graphite);
+      margin-bottom: 0.5rem;
+    }
+    .ref-text {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--stone);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+    .ref-tag {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--copper);
+      background: rgba(156,107,60,0.08);
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+    }
+
     /* ── Prozess Section ───────────────────────────────── */
     .prozess {
       padding: 7rem 0;
@@ -1103,6 +1230,7 @@
       .vertrauen-visual { order: -1; }
       .vertrauen-img { aspect-ratio: 16/9; }
       .vertrauen-badge { bottom: -1rem; left: 1rem; }
+      .referenzen-grid { grid-template-columns: repeat(2, 1fr); }
       .prozess-steps { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
       .prozess-steps::before { display: none; }
       .galerie-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -1122,6 +1250,9 @@
       .leistungen-grid { grid-template-columns: 1fr; }
       .leistungen-grid article:last-child { grid-column: span 1; }
       .vorteile { grid-template-columns: 1fr; }
+      .referenzen-grid { grid-template-columns: 1fr; }
+      .referenzen { padding: 5rem 0; }
+      .award-badges { gap: 0.5rem; }
       .prozess { padding: 5rem 0; }
       .prozess-steps { grid-template-columns: 1fr; gap: 2.5rem; }
       .galerie { padding: 5rem 0; }
@@ -1232,20 +1363,46 @@
     <div class="container">
       <div class="vertrauen-grid">
         <div class="vertrauen-text">
-          <p class="section-eyebrow reveal">Warum Bodendesign Schubert</p>
+          <p class="section-eyebrow reveal">Über den Meisterbetrieb</p>
           <h2 class="section-title reveal reveal-delay-1" id="vertrauen-title">
-            Qualität, die man<br><em>spürt und sieht</em>
+            Rico Schubert –<br><em>Ihr Meister in Zwickau</em>
           </h2>
           <p class="vertrauen-intro reveal reveal-delay-2">
-            Seit Jahren verlegen wir Böden für anspruchsvolle Kunden – mit persönlichem
-            Einsatz, handwerklichem Stolz und einem klaren Versprechen:
-            Wir sind erst fertig, wenn Sie zufrieden sind.
+            Ich bin ausgebildeter Parkettlegermeister mit über 25 Jahren Berufserfahrung.
+            Seit 2001 bin ich selbstständig tätig. Ob Vorzimmer oder Festsaal – für mich stehen
+            höchste Qualität und Ihre Zufriedenheit immer an erster Stelle.
           </p>
+
+          <!-- Auszeichnungs-Badges -->
+          <div class="award-badges reveal reveal-delay-2">
+            <div class="award-badge">
+              <span class="award-badge-icon">🏆</span>
+              <div>
+                <strong>Bester Lehrling 1995</strong>
+                <span>der 5 neuen Bundesländer</span>
+              </div>
+            </div>
+            <div class="award-badge">
+              <span class="award-badge-icon">🥈</span>
+              <div>
+                <strong>2. Platz Bundeswettbewerb</strong>
+                <span>Parkettlegerhandwerk</span>
+              </div>
+            </div>
+            <div class="award-badge">
+              <span class="award-badge-icon">🏛️</span>
+              <div>
+                <strong>Innungsmitglied</strong>
+                <span>Raumausstatter Zwickau</span>
+              </div>
+            </div>
+          </div>
+
           <div class="vorteile">
             <div class="vorteil reveal reveal-delay-1">
-              <div class="vorteil-icon" aria-hidden="true">🤝</div>
-              <h3 class="vorteil-title">Persönliche Beratung</h3>
-              <p class="vorteil-text">Wir hören zu. Ihre Vorstellungen, Ihr Budget, Ihr Zeitplan – alles fließt in die Planung ein.</p>
+              <div class="vorteil-icon" aria-hidden="true">🎓</div>
+              <h3 class="vorteil-title">Geprüfter Meisterbetrieb</h3>
+              <p class="vorteil-text">Ausbildung zum Parkettlegermeister 1999/2000. Seit über 20 Jahren Meisterarbeiten – und seit 2002 selbst Lehrlinge ausgebildet.</p>
             </div>
             <div class="vorteil reveal reveal-delay-2">
               <div class="vorteil-icon" aria-hidden="true">✦</div>
@@ -1255,11 +1412,11 @@
             <div class="vorteil reveal reveal-delay-3">
               <div class="vorteil-icon" aria-hidden="true">⟐</div>
               <h3 class="vorteil-title">Präzise Handwerksarbeit</h3>
-              <p class="vorteil-text">Millimetergenaue Ausführung, saubere Übergänge, perfekte Kanten – handwerklicher Anspruch auf höchstem Niveau.</p>
+              <p class="vorteil-text">Millimetergenaue Ausführung, saubere Übergänge, perfekte Kanten – nationaler Wettbewerbs­gewinner seit 1995.</p>
             </div>
             <div class="vorteil reveal reveal-delay-4">
               <div class="vorteil-icon" aria-hidden="true">◷</div>
-              <h3 class="vorteil-title">Termintreue & saubere Baustelle</h3>
+              <h3 class="vorteil-title">Termintreue & Verlässlichkeit</h3>
               <p class="vorteil-text">Wir halten Termine ein, arbeiten sauber und hinterlassen keine Unordnung. Verlässlichkeit ist kein Extra.</p>
             </div>
           </div>
@@ -1268,17 +1425,94 @@
           <div class="vertrauen-img-wrap">
             <img
               src="https://images.unsplash.com/photo-1616048056617-93b94a339009?w=800&q=80"
-              alt="Handwerker bei der professionellen Bodenverlegung"
+              alt="Rico Schubert – Parkettlegermeister Zwickau"
               class="vertrauen-img"
               loading="lazy"
               width="800"
               height="1000"
             >
-            <div class="vertrauen-badge" aria-label="15 Jahre Erfahrung">
-              <span class="vertrauen-badge-num">15+</span>
+            <div class="vertrauen-badge" aria-label="25 Jahre Erfahrung">
+              <span class="vertrauen-badge-num">25+</span>
               <span class="vertrauen-badge-text">Jahre<br>Erfahrung</span>
             </div>
           </div>
+
+          <!-- Werdegang Timeline -->
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-year">1992</span>
+              <span class="timeline-text">Ausbildung zum Parkettleger</span>
+            </div>
+            <div class="timeline-item timeline-highlight">
+              <span class="timeline-year">1995</span>
+              <span class="timeline-text">🏆 Bester Lehrling der 5 neuen Bundesländer</span>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">2000</span>
+              <span class="timeline-text">Abschluss Meisterprüfung Parkettleger</span>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">2001</span>
+              <span class="timeline-text">Selbstständigkeit in Zwickau</span>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">2012</span>
+              <span class="timeline-text">Gründung Bodendesign Schubert · Innungsmitglied</span>
+            </div>
+            <div class="timeline-item timeline-highlight">
+              <span class="timeline-year">Heute</span>
+              <span class="timeline-text">Ihr Meisterbetrieb in Zwickau & Umgebung</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Referenzprojekte ──────────────────────────────── -->
+  <section class="referenzen" id="referenzen" aria-label="Referenzprojekte">
+    <div class="container">
+      <div class="referenzen-header reveal">
+        <p class="section-eyebrow" style="justify-content:center;">Ausgewählte Referenzen</p>
+        <h2 class="section-title" style="text-align:center;">Projekte, die<br><em>für sich sprechen</em></h2>
+        <p class="referenzen-sub reveal reveal-delay-1">Von privaten Villen bis zu öffentlichen Großprojekten – Qualität, die man sieht.</p>
+      </div>
+      <div class="referenzen-grid">
+        <div class="ref-card reveal">
+          <div class="ref-icon">🎭</div>
+          <h3 class="ref-title">Theater Plauen-Zwickau</h3>
+          <p class="ref-text">Drehbühne Dielung – Parkettarbeiten für eine der renommiertesten Bühnen der Region.</p>
+          <span class="ref-tag">Gewerbe · Zwickau</span>
+        </div>
+        <div class="ref-card reveal reveal-delay-1">
+          <div class="ref-icon">🏫</div>
+          <h3 class="ref-title">Käthe-Kollwitz-Gymnasium</h3>
+          <p class="ref-text">Parkettflächen in Fluren und Aula aufgearbeitet – großflächige Sanierung mit höchsten Anforderungen.</p>
+          <span class="ref-tag">Bildung · Zwickau</span>
+        </div>
+        <div class="ref-card reveal reveal-delay-2">
+          <div class="ref-icon">🏥</div>
+          <h3 class="ref-title">Ärztehaus Altenburg</h3>
+          <p class="ref-text">PVC- und CV-Beläge für medizinische Räumlichkeiten – hygienisch, strapazierfähig, sauber verlegt.</p>
+          <span class="ref-tag">Medizin · Altenburg</span>
+        </div>
+        <div class="ref-card reveal reveal-delay-1">
+          <div class="ref-icon">🌿</div>
+          <h3 class="ref-title">Teehaus Waldenburg</h3>
+          <p class="ref-text">Dielung – handwerklich anspruchsvolle Verlegung für ein besonderes Ambiente.</p>
+          <span class="ref-tag">Gastronomie · Waldenburg</span>
+        </div>
+        <div class="ref-card reveal reveal-delay-2">
+          <div class="ref-icon">🏠</div>
+          <h3 class="ref-title">Villen Weißenborn</h3>
+          <p class="ref-text">Neuverlegung exklusiver Parkettflächen in mehreren Privat­villen – höchste Ansprüche erfüllt.</p>
+          <span class="ref-tag">Privat · Weißenborn</span>
+        </div>
+        <div class="ref-card reveal reveal-delay-3">
+          <div class="ref-icon">🏢</div>
+          <h3 class="ref-title">Zwickauer Großvermieter</h3>
+          <p class="ref-text">Laminat- und Teppichbodenverlegung für mehrere Großvermieter – effizient, sauber, termingerecht.</p>
+          <span class="ref-tag">Gewerbe · Zwickau</span>
         </div>
       </div>
     </div>
